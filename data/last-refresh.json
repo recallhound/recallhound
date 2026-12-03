@@ -1,0 +1,35 @@
+{
+  "sources": {
+    "cpsc": {
+      "lastAttempt": "2026-12-03T22:25:07.786Z",
+      "ok": true,
+      "lastSuccess": "2026-12-03T22:25:19.038Z",
+      "count": 10105
+    },
+    "fda-food": {
+      "lastAttempt": "2026-12-03T22:25:07.786Z",
+      "ok": true,
+      "lastSuccess": "2026-12-03T22:25:44.759Z",
+      "count": 7984
+    },
+    "fda-drug": {
+      "lastAttempt": "2026-12-03T22:25:07.786Z",
+      "ok": true,
+      "lastSuccess": "2026-12-03T22:26:02.782Z",
+      "count": 4772
+    },
+    "fda-device": {
+      "lastAttempt": "2026-12-03T22:25:07.786Z",
+      "ok": true,
+      "lastSuccess": "2026-12-03T22:27:26.579Z",
+      "count": 15240
+    },
+    "nhtsa": {
+      "lastAttempt": "2026-12-03T22:25:07.786Z",
+      "ok": true,
+      "lastSuccess": "2026-12-03T22:27:30.237Z",
+      "count": 15458
+    }
+  },
+  "lastRun": "2026-12-03T22:25:07.786Z"
+}
