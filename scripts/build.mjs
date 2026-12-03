@@ -202,7 +202,7 @@ function bottomNav(active) {
 }
 
 function footer() {
-  return `<footer class="foot"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cars/">Cars</a><a href="/baby-gear/">Baby gear</a><a href="/food/">Food</a><a href="/medicine/">Medicine</a><a href="/pet-food/">Pet food</a><a href="/medical-devices/">Medical devices</a><a href="/products/">Products</a>
+  return `<footer class="foot"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cars/">Cars</a><a href="/baby-gear/">Baby gear</a><a href="/food/">Food</a><a href="/medicine/">Medicine</a><a href="/pet-food/">Pet food</a><a href="/medical-devices/">Medical devices</a><a href="/products/">Products</a><a href="/app/">Get the app</a>
 <p>RecallHound republishes public recall information from the CPSC, FDA and NHTSA. It is not affiliated with any government agency. Always check the official notice.</p></footer>`;
 }
 
@@ -518,6 +518,35 @@ write('/my-stuff/', page({
   nav: 'mine',
   body: shell(`<div class="ph"><h1>My stuff</h1><p>Recalls and cars you saved. They stay on this device only.</p></div><ul class="list" id="mystuff"></ul><div class="empty" id="mystuff-empty" hidden><h2>Nothing saved yet</h2><p>Tap “Save to My stuff” on a recall, or save your car after a VIN scan. Saved cars are checked against NHTSA each time you open this page.</p><p><a class="btn btn-orange" href="/scan/?mode=vin">Scan my VIN</a></p></div>`, 'mine'),
 }));
+
+// "Get the app": steps to add RecallHound to a home screen. Linked from the footer; not in the sitemap.
+{
+  const K = (t) => `<b class="ga-key">${t}</b>`;
+  const SHARE = `<svg class="ga-icon" viewBox="0 0 20 24" width="16" height="19" role="img" aria-label="Share button"><path d="M10 2v13M5.5 6.5 10 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10H3.5v12h13V10h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+  const inner = `<div class="ga-hero"><img src="/icons/icon-192.png" alt="" width="84" height="84"><div class="ph"><h1>Get the app</h1><p>Keep the hound in your pocket. Put RecallHound on your home screen and one tap opens the barcode and VIN scanner. No app store, nothing to pay.</p></div></div>
+<div class="ga" id="ga" data-url="${cfg.origin}/app/">
+<section class="ga-box ga-only ga-done" aria-live="polite"><h2>You're all set</h2>
+<p>RecallHound is on your home screen. Tap its icon any time to sniff out a recall.</p><p><a class="btn btn-orange" href="/scan/">Sniff it out</a></p></section>
+<section class="ga-box ga-only ga-inapp"><h2>Open this page in your browser first</h2>
+<p>You're reading this inside <span id="gaInApp">another app</span>, which can't add icons to your home screen. Tap the menu (${K('⋯')} or ${K('⋮')}) and choose ${K('Open in browser')} (it may say ${K('Open in Safari')} or ${K('Open in Chrome')}). Or copy the link below and paste it into your browser.</p></section>
+<section class="ga-box ga-only ga-desk"><h2>Open this on your phone</h2>
+<p>The scanner works best on a phone. On your phone, go to <b>recallhound.com/app</b> and follow the steps there, or use the buttons below to send yourself the link.</p>
+<div class="ga-mac"><p>To put it in this Mac's Dock: in Safari, choose ${K('File')} → ${K('Add to Dock')}, then click ${K('Add')}.</p></div>
+<div class="ga-pc"><p>Or add it to this computer:</p><p class="ga-install" hidden><button type="button" class="btn btn-orange ga-install">Add to home screen</button></p></div></section>
+<section class="ga-box ga-and"><h2>On Android</h2>
+<p class="ga-install" hidden><button type="button" class="btn btn-orange ga-install">Add to home screen</button></p>
+<ol class="ga-chr"><li>Tap the menu ${K('⋮')} at the top right of Chrome.</li><li>Tap ${K('Add to Home screen')} or ${K('Install app')}.</li><li>Tap ${K('Install')} (or ${K('Add')}).</li></ol>
+<ol class="ga-sam"><li>Tap the menu ${K('☰')} at the bottom right.</li><li>Tap ${K('Add page to')}, then ${K('Home screen')}.</li><li>Tap ${K('Add')}.</li></ol></section>
+<section class="ga-box ga-ios"><h2 id="gaIosH">On iPhone or iPad</h2>
+<p class="ga-note">Apple doesn't allow an install button, so it takes three taps:</p>
+<ol class="ga-saf"><li>Tap ${K('⋯')} beside the address bar, then ${K('Share')}. <span class="ga-alt" id="gaIosAlt">On older iPhones, tap the Share button ${SHARE} in the toolbar instead.</span></li>
+<li>Scroll down and tap ${K('Add to Home Screen')} (it may be under ${K('View More')}).</li><li>Leave ${K('Open as Web App')} on, and tap ${K('Add')}.</li></ol>
+<ol class="ga-other"><li>In <span id="gaIosApp">your browser</span>, tap the Share button ${SHARE} beside the address bar (in Firefox, it is in the ${K('☰')} menu).</li>
+<li>Tap ${K('Add to Home Screen')}.</li><li>Tap ${K('Add')}.</li></ol></section>
+<p class="ga-share"><button type="button" class="btn btn-navy" id="gaShare" hidden>Share this page</button><button type="button" class="btn btn-ghost" id="gaCopy">Copy link</button></p>
+</div>`;
+  write('/app/', page({ title: 'Get the app', desc: 'Add RecallHound to your phone’s home screen: one tap opens the barcode and VIN recall scanner. No app store needed.', canonical: '/app/', body: shell(inner) }));
+}
 
 const staticPage = (url, title, desc, html) => write(url, page({ title, desc, canonical: url, body: shell(`<div class="ph"><h1>${esc(title)}</h1></div><div class="prose">${html}</div>`) }), { sitemap: true, lastmod: TODAY });
 

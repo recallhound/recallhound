@@ -3,7 +3,7 @@ const KEY = 'rh-install-dismissed';
 
 export function initInstallPrompt() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  if (standalone || document.body.classList.contains('scan-page')) return;
+  if (standalone || document.body.classList.contains('scan-page') || document.getElementById('ga')) return;
   let dismissed = 0;
   try { dismissed = +localStorage.getItem(KEY) || 0; } catch {}
   if (Date.now() - dismissed < 30 * 864e5) return;
@@ -30,7 +30,7 @@ export function initInstallPrompt() {
     setTimeout(() => show(
       safari
         ? '<b>Add RecallHound to your home screen</b>Tap the Share button <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>, then <b style="display:inline;font:inherit;font-weight:700">Add to Home Screen</b>.'
-        : '<b>Add RecallHound to your home screen</b>Open this page in Safari, tap Share, then Add to Home Screen.',
+        : '<b>Add RecallHound to your home screen</b><a href="/app/">See the three taps</a>.',
     ), 4000);
   } else {
     addEventListener('beforeinstallprompt', (e) => {

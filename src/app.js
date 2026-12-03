@@ -1,5 +1,6 @@
 import { search, rowHtml, esc } from './lib/search.js';
 import { initInstallPrompt } from './lib/install.js';
+import { initGetApp } from './lib/getapp.js';
 import { initSaved, renderMyStuff } from './lib/saved.js';
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -57,4 +58,5 @@ for (const b of document.querySelectorAll('[data-share]')) {
 initSaved();
 renderMyStuff();
 initInstallPrompt();
+initGetApp();
 export { esc };

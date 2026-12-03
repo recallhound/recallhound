@@ -192,3 +192,25 @@ body.scan-page{background:#0B1620;color:#fff}
   .hero h1{font-size:52px}
   .rhead h1{font-size:40px}
 }
+
+/* get the app */
+.ga-hero{display:flex;gap:16px;align-items:center;margin:14px 0 16px}
+.ga-hero img{width:84px;height:84px;border-radius:19px;flex:none;box-shadow:0 2px 10px rgba(15,36,54,.2)}
+.ga-hero .ph{margin:0}
+.ga-box{background:#fff;border-radius:16px;padding:18px 20px;margin:0 0 14px;font-size:15px;line-height:1.6}
+.ga-box h2{font-size:21px;margin:0 0 8px}
+.ga-box p{margin:0 0 10px}.ga-box p:last-child{margin-bottom:0}
+.ga-box ol{margin:0;padding-left:1.3em}
+.ga-box li{margin:0 0 8px}
+.ga-key{display:inline-block;border:1px solid var(--line);background:var(--ground);border-radius:7px;padding:0 7px;font-weight:600;white-space:nowrap}
+.ga-icon{vertical-align:-3px}
+.ga-alt,.ga-note{color:var(--ink3);font-size:14px}
+.ga-share{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 0}
+.ga-only,.ga-sam,.ga-other,.ga-mac,.ga-pc{display:none}
+.ga[data-mode] .ga-and,.ga[data-mode] .ga-ios{display:none}
+.ga[data-mode=installed] .ga-done,.ga[data-mode=inapp] .ga-inapp,.ga[data-mode=desktop] .ga-desk,.ga[data-mode=android] .ga-and,.ga[data-mode=ios] .ga-ios{display:block}
+.ga[data-browser=samsung] .ga-sam,.ga[data-browser=chrome] .ga-ios .ga-other,.ga[data-browser=edge] .ga-ios .ga-other,.ga[data-browser=firefox] .ga-ios .ga-other{display:block}
+.ga[data-browser=samsung] .ga-chr,.ga[data-browser=chrome] .ga-ios .ga-saf,.ga[data-browser=edge] .ga-ios .ga-saf,.ga[data-browser=firefox] .ga-ios .ga-saf{display:none}
+.ga[data-mode=desktop][data-browser=safari] .ga-mac{display:block}
+.ga[data-mode=desktop].has-prompt .ga-pc{display:block}
+.ga.has-prompt .ga-and ol{display:none}
