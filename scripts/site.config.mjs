@@ -1,0 +1,10 @@
+// Site-wide settings. Ads stay off until ADSENSE_CLIENT is set (after Google approves the site).
+export default {
+  origin: process.env.SITE_ORIGIN || 'https://recallhound.com',
+  name: 'RecallHound',
+  contactEmail: process.env.CONTACT_EMAIL || 'hello@recallhound.com',
+  adsenseClient: process.env.ADSENSE_CLIENT || '', // e.g. ca-pub-1234567890123456
+  adSlotDetail: process.env.ADSENSE_SLOT_DETAIL || '',
+  adSlotList: process.env.ADSENSE_SLOT_LIST || '',
+  pageSize: 50,
+};

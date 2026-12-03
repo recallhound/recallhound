@@ -1,0 +1,19 @@
+{
+  "name": "recallhound",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "health": "node scripts/healthcheck.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "barcode-detector": "^3.2.5",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6"
+  }
+}

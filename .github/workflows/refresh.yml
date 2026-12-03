@@ -1,0 +1,93 @@
+name: Daily refresh and deploy
+
+on:
+  schedule:
+    - cron: '17 9 * * *' # 09:17 UTC daily (about 4-5 AM US Eastern)
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Full FDA re-pull'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Last good data from the previous run. If a source fails today, its cached copy is used.
+      - name: Restore data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - name: Fetch recall data
+        env:
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+          FULL: ${{ inputs.full && '1' || '0' }}
+        run: npm run fetch
+
+      - name: Save data cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache
+          key: data-${{ github.run_id }}
+
+      - name: Build site
+        env:
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://recallhound.com' }}
+          CNAME: ${{ vars.CNAME }}
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
+          ADSENSE_SLOT_DETAIL: ${{ vars.ADSENSE_SLOT_DETAIL }}
+          ADSENSE_SLOT_LIST: ${{ vars.ADSENSE_SLOT_LIST }}
+        run: npm run build
+
+      # Record the refresh in the repo. This also keeps the scheduled workflow active
+      # (GitHub pauses schedules in repos with no commits for 60 days).
+      - name: Commit refresh log
+        run: |
+          mkdir -p data
+          cp data/cache/status.json data/last-refresh.json
+          git config user.name "recallhound-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/last-refresh.json
+          git diff --cached --quiet || git commit -m "Data refresh $(date -u +%Y-%m-%d)"
+          git push || true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
