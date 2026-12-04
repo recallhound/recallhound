@@ -186,6 +186,7 @@ ${extraHead}${adsHead}
 ${body}
 ${bodyClass === 'scan-page' ? '' : bottomNav(nav)}
 <script type="module" src="${script}"></script>
+${cfg.cfAnalyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${esc(cfg.cfAnalyticsToken)}"}'></script>` : ''}
 </body>
 </html>`;
 }
@@ -602,7 +603,7 @@ staticPage('/about/', 'About RecallHound', 'What RecallHound is and where its re
 <p>Data as of ${fmtDate(TODAY)}: ${all.length.toLocaleString('en-US')} recalls.</p>`);
 
 staticPage('/privacy/', 'Privacy policy', 'How RecallHound handles your information.', `
-<p>Last updated ${fmtDate('2026-12-03')}.</p>
+<p>Last updated ${fmtDate('2026-12-04')}.</p>
 <h2>What we collect</h2>
 <p>RecallHound does not ask you to create an account. Searches run in your browser against files on our server; we do not store your search terms in a database. Like most websites, our host keeps standard server logs (such as IP address, browser type and pages requested) for security and reliability.</p>
 <h2>The camera</h2>
@@ -611,7 +612,7 @@ staticPage('/privacy/', 'Privacy policy', 'How RecallHound handles your informat
 <p>Items you save to “My stuff” are stored in your browser's local storage on your device. We never receive them. Saved cars are re-checked by sending the make, model and year to NHTSA.</p>
 <h2>Advertising and cookies</h2>
 <p>RecallHound shows ads through Google AdSense. Google and its partners may use cookies or similar technologies to show ads based on your visits to this and other websites. You can learn how Google uses this information at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> and turn off personalized ads at <a href="https://adssettings.google.com/">Google Ad Settings</a>. Where the law requires, you will be asked for consent first.</p>
-<h2>Fonts</h2>
+${cfg.cfAnalyticsToken ? '<h2>Visitor counts</h2>\n<p>RecallHound counts visits with Cloudflare Web Analytics, which does not use cookies and does not track you across other websites. It records pages viewed, the referring site, browser type and country.</p>\n' : ''}<h2>Fonts</h2>
 <p>Pages load fonts from Google Fonts, which receives your IP address when the fonts load.</p>
 <h2>Children</h2>
 <p>RecallHound is not directed to children under 13 and does not knowingly collect their personal information.</p>
@@ -619,7 +620,7 @@ staticPage('/privacy/', 'Privacy policy', 'How RecallHound handles your informat
 <p>Questions about privacy: <a href="mailto:${cfg.contactEmail}">${cfg.contactEmail}</a>.</p>`);
 
 staticPage('/terms/', 'Terms of use', 'Terms for using RecallHound.', `
-<p>Last updated ${fmtDate('2026-12-03')}.</p>
+<p>Last updated ${fmtDate('2026-12-04')}.</p>
 <p>RecallHound provides recall information published by U.S. government agencies (CPSC, FDA and NHTSA) for general information. By using the site you agree to these terms.</p>
 <h2>No guarantee</h2>
 <p>We work to show recall information accurately and promptly, but agency data can be incomplete, delayed or changed after publication, and our matching of barcodes and names can miss recalls. RecallHound is provided “as is,” without warranties of any kind. A search or scan with no match does not mean a product is safe or free of recalls. Always check the official agency notice, the manufacturer, or a professional (for example a doctor, pharmacist or car dealer) before acting.</p>
