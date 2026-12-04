@@ -341,7 +341,38 @@ ${notes}
 ${footer()}
 </main></div>`;
   const descText = `${r.title}: ${r.reasonShort}. ${r.source} recall${r.date ? ` from ${fmtDate(r.date)}` : ''}${r.firm ? `, ${r.firm}` : ''}. What happened, what to do and the official source.`;
-  return page({ title: `${clipText(r.title, 70)} recall`, desc: descText, canonical: r.path, body, nav: '' });
+  // Structured data for search engines and AI tools. Facts only, straight from the agency record.
+  const ld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: `${r.title} recall`,
+      description: clipText(descText, 300),
+      url: cfg.origin + r.path,
+      ...(r.date ? { datePublished: r.date } : {}),
+      dateModified: TODAY,
+      isBasedOn: r.sourceUrl,
+      sourceOrganization: { '@type': 'GovernmentOrganization', name: ag.long, url: ag.home },
+      about: {
+        '@type': 'Product',
+        name: r.title,
+        ...(r.firm ? { manufacturer: { '@type': 'Organization', name: r.firm } } : {}),
+        ...(/^\d{8,14}$/.test(r.upcs?.[0] || '') ? { gtin: r.upcs[0] } : {}),
+      },
+      publisher: { '@type': 'Organization', name: 'RecallHound', url: cfg.origin + '/' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'RecallHound', item: cfg.origin + '/' },
+        ...(CATS[pCat] ? [{ '@type': 'ListItem', position: 2, name: CATS[pCat].label, item: cfg.origin + CATS[pCat].path }] : []),
+        { '@type': 'ListItem', position: CATS[pCat] ? 3 : 2, name: clipText(r.title, 80), item: cfg.origin + r.path },
+      ],
+    },
+  ];
+  const extraHead = ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('');
+  return page({ title: `${clipText(r.title, 70)} recall`, desc: descText, canonical: r.path, body, nav: '', extraHead });
 }
 
 // Same casing logic as the NHTSA source, for make/model labels.
@@ -677,6 +708,27 @@ write('/offline/', page({ title: 'Offline', desc: 'You are offline.', noindex: t
   }
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.map((f) => `<sitemap><loc>${cfg.origin}/${f}</loc><lastmod>${TODAY}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
   fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /search/\nDisallow: /my-stuff/\n\nSitemap: ${cfg.origin}/sitemap.xml\n`);
+  fs.writeFileSync(
+    path.join(DIST, 'llms.txt'),
+    `# RecallHound
+
+> Free lookup of U.S. government recalls for cars, car seats, food, medicine, medical devices, pet food and consumer products. Every recall page restates one agency record (CPSC, FDA or NHTSA) and links to it. Rebuilt daily; data as of ${TODAY}.
+
+RecallHound reports what the agency published and adds no ratings or verdicts. A missing match does not mean a product is safe. The official agency record is the final word.
+
+## Browse by category
+${Object.values(CATS).map((c) => `- [${c.label}](${cfg.origin}${c.path})`).join('\n')}
+
+## About the data
+- [About RecallHound and its sources](${cfg.origin}/about/)
+- [Sitemap of every recall page](${cfg.origin}/sitemap.xml)
+
+## Sources
+- [CPSC recalls](${AGENCY.CPSC.home})
+- [FDA recalls](${AGENCY.FDA.home})
+- [NHTSA recalls](${AGENCY.NHTSA.home})
+`
+  );
   if (cfg.adsenseClient) fs.writeFileSync(path.join(DIST, 'ads.txt'), `google.com, ${cfg.adsenseClient.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
 
   const newest = {};
