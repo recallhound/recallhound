@@ -17,8 +17,10 @@ if (out) {
   const status = document.getElementById('search-status');
   if (q.trim()) {
     document.title = `${q} recalls · RecallHound`;
-    status.textContent = 'Sniffing…';
+    status.textContent = 'Sniffing';
+    status.classList.add('searching');
     search(q)
+      .finally(() => status.classList.remove('searching'))
       .then(({ results, total, upc }) => {
         if (!results.length) {
           status.textContent = '';

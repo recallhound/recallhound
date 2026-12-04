@@ -1,6 +1,7 @@
 // Barcode + VIN scanner. Everything happens on this one screen: no route changes while the camera is live
 // (iPhone home-screen apps re-ask for camera permission on navigation).
 import { lookupUpc, rowHtml, esc } from './lib/search.js';
+import { recallRow } from './lib/icons.js';
 import { initSaved } from './lib/saved.js';
 
 const $ = (s) => document.querySelector(s);
@@ -240,7 +241,7 @@ async function showVehicle({ year, make, model, vin }) {
       const href = yy >= 10 && yy < 80 ? `/recall/nhtsa-${camp}/` : `https://www.nhtsa.gov/recalls?nhtsaId=${camp}`;
       const comp = tc(String(x.Component || '').split(':').join(', '));
       const badge = x.parkIt ? 'DO NOT DRIVE' : x.parkOutSide ? 'PARK OUTSIDE' : 'RECALLED';
-      return `<li><a class="row" href="${esc(href)}"><span class="badge b-1">${badge}</span><span class="row-t"><b>${esc(comp)}</b><span>NHTSA campaign ${esc(camp)}</span><small>Reported ${esc(fmtD(nDate(x.ReportReceivedDate)))}</small></span></a></li>`;
+      return recallRow({ path: href, title: comp, sub: `NHTSA campaign ${camp}`, badge, source: 'Reported', date: fmtD(nDate(x.ReportReceivedDate)), cat: 'cars' }).replace('Reported · ', 'Reported ');
     })
     .join('');
   sheet.innerHTML = list.length

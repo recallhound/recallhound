@@ -7,6 +7,7 @@ import sharp from 'sharp';
 import cfg from './site.config.mjs';
 import { ROOT, CACHE_DIR, DIST, readJsonGz, readJson, slugify, log } from './lib/util.mjs';
 import { tokenize, CHUNK } from '../src/lib/search.js';
+import { catIcon, primaryCat, recallRow } from '../src/lib/icons.js';
 
 const t0 = Date.now();
 const BUILD_DATE = new Date();
@@ -53,7 +54,6 @@ const CATS = {
   products: { label: 'Home & products', path: '/products/', h1: 'Consumer product recalls', intro: 'Recalls of toys, furniture, appliances and other consumer products from the CPSC, newest first.' },
 };
 const HOME_CHIPS = ['cars', 'baby', 'food', 'medicine', 'pet'];
-const badgeClass = (b) => (/^CLASS II$/.test(b) ? 'b-2' : /^CLASS III$/.test(b) ? 'b-3' : 'b-1');
 
 const ICONS = {
   hound: (c = '#FF8A2B', s = 22) => `<svg aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9c0-3 2-5 5-5h3l4 3h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-3l-1 3v5H9v-4H7"/><path d="M5 9l-2 5 3 1"/><circle cx="14" cy="8" r="0.6" fill="${c}"/></svg>`,
@@ -190,9 +190,9 @@ ${bodyClass === 'scan-page' ? '' : bottomNav(nav)}
 </html>`;
 }
 
-function topBar(active = '') {
+function topBar(active = '', dark = false) {
   const l = (href, label, key) => `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `<header class="top"><a class="brand" href="/" aria-label="RecallHound home"><span class="brand-mark">${ICONS.hound()}</span><span class="brand-name">RecallHound</span></a>
+  return `<header class="top${dark ? ' on-dark' : ''}"><a class="brand" href="/" aria-label="RecallHound home"><span class="brand-mark">${ICONS.hound()}</span><span class="brand-name">RecallHound</span></a>
 <nav class="top-links" aria-label="Main">${l('/scan/', 'Scan', 'scan')}${l('/cars/', 'Cars', 'cars')}${l('/food/', 'Food', 'food')}${l('/medicine/', 'Medicine', 'medicine')}${l('/products/', 'Products', 'products')}${l('/my-stuff/', 'My stuff', 'mine')}</nav></header>`;
 }
 
@@ -206,10 +206,10 @@ function footer() {
 <p>RecallHound republishes public recall information from the CPSC, FDA and NHTSA. It is not affiliated with any government agency. Always check the official notice.</p></footer>`;
 }
 
-const shell = (inner, active = '') => `<div class="wrap">${topBar(active)}<main id="main">${inner}${footer()}</main></div>`;
+const shell = (inner, active = '') => `<div class="wrap wide">${topBar(active)}<main id="main">${inner}${footer()}</main></div>`;
 
 function rowHtml(r) {
-  return `<li><a class="row" href="${r.path}"><span class="badge ${badgeClass(r.level)}">${esc(r.level)}</span><span class="row-t"><b>${esc(r.title)}</b><span>${esc(r.reasonShort)}</span><small>${r.source} · ${fmtDate(r.date)}</small></span></a></li>`;
+  return recallRow({ path: r.path, title: r.title, sub: r.reasonShort, badge: r.level, source: r.source, date: fmtDate(r.date), cat: primaryCat(r.cats) });
 }
 
 const searchForm = (value = '', autofocus = false) => `<form class="searchbox" action="/search/" method="get" role="search"><label class="sr" for="q">Search recalls</label>${ICONS.search()}<input id="q" name="q" type="search" value="${esc(value)}" placeholder="Type a product, brand or car" autocomplete="off" enterkeyhint="search"${autofocus ? ' autofocus' : ''}><button type="submit">Search</button></form>`;
@@ -246,8 +246,8 @@ function modelSlug(make, model) {
 
 function detailPage(r) {
   const ag = AGENCY[r.source];
-  const primaryCat = r.cats.includes('baby') && r.cats.length > 1 ? r.cats.find((c) => c !== 'baby') : r.cats[0];
-  const back = CATS[primaryCat]?.path || '/';
+  const pCat = primaryCat(r.cats);
+  const back = CATS[pCat]?.path || '/';
   const done = /Terminated|Completed/.test(r.status);
   const headCls = done ? 'done' : r.cls === 'Class II' ? 'cls-2' : r.cls === 'Class III' ? 'cls-3' : '';
   const tagO = [r.cls, r.status].filter(Boolean).join(' · ') || (r.source === 'NHTSA' ? r.nhtsaType : '');
@@ -320,7 +320,7 @@ function detailPage(r) {
   const save = esc(JSON.stringify({ type: 'recall', path: r.path, title: r.title, sub: r.reasonShort }));
   const notes = r.notes ? `<section class="card"><h2 class="lbl">Notes</h2><p>${esc(r.notes)}</p></section>` : '';
   const body = `<div class="rhead ${headCls}"><div class="wrap">
-<div class="rbar"><a class="circ" href="${back}" aria-label="Back to ${esc(CATS[primaryCat]?.label || 'home')}">${ICONS.back}</a><button class="circ" type="button" data-share aria-label="Share">${ICONS.share}</button></div>
+<div class="rbar"><a class="circ" href="${back}" aria-label="Back to ${esc(CATS[pCat]?.label || 'home')}">${ICONS.back}</a><button class="circ" type="button" data-share aria-label="Share">${ICONS.share}</button></div>
 <div class="tags"><span class="tag-w">${r.level === 'RECALLED' || /^CLASS/.test(r.level) ? 'RECALLED' : esc(r.level)}</span>${tagO ? `<span class="tag-o">${esc(tagO)}</span>` : ''}</div>
 <h1>${esc(r.title)}</h1>
 <p>${esc(sub)}</p>
@@ -472,13 +472,20 @@ ${sections}${noYear.length ? `<section class="sec"><div class="sec-h"><h2>Model 
 {
   const fresh = all.filter((r) => r.date <= TODAY).slice(0, 10);
   const lastData = Object.values(status.sources).map((s) => s.lastSuccess).filter(Boolean).sort().pop();
-  const inner = `<section class="hero"><h1>Is it recalled?<br>Let the hound sniff.</h1><p>Cars, car seats, food and medicine, checked against federal recall lists every day.</p></section>
-<a class="sniff" href="/scan/"><span class="sniff-ic">${ICONS.scan('#FF8A2B', 30)}</span><span class="sniff-t"><b>Sniff it out</b><span>Scan a barcode or a car's VIN</span></span></a>
+  const total = all.length.toLocaleString('en-US');
+  const updated = fmtDate((lastData || TODAY).slice(0, 10));
+  const top = `<div class="navy"><div class="wrap wide">${topBar('home', true)}</div></div>`;
+  const hero = `<section class="navy hero-a"><div class="wrap wide"><div class="hero-l"><h1>Is it recalled?<br><span>Let the hound sniff.</span></h1><p>Cars, car seats, food and medicine, checked against federal recall lists every day.</p></div>
+<div class="hero-r"><a class="sniff" href="/scan/"><span class="sniff-ic">${ICONS.scan('#FF8A2B', 30)}</span><span class="sniff-t"><b>Sniff it out</b><span>Scan a barcode or a car's VIN</span></span></a>
 ${searchForm()}
-<div class="chips">${HOME_CHIPS.map((k) => `<a class="chip" href="${CATS[k].path}">${esc(CATS[k].label)}</a>`).join('')}</div>
-<section class="sec"><div class="sec-h"><h2>Fresh scent</h2><span>Updated ${fmtDate((lastData || TODAY).slice(0, 10))}</span></div><ul class="list">${fresh.map(rowHtml).join('')}</ul></section>
-<section class="sec"><div class="sec-h"><h2>Browse</h2></div><ul class="grid-links">${Object.values(CATS).map((c) => `<li><a href="${c.path}">${esc(c.label)}<small>${c.count.toLocaleString('en-US')}</small></a></li>`).join('')}</ul></section>`;
-  write('/', page({ title: 'RecallHound: Is it recalled? Scan a barcode or VIN', desc: 'Check if a car, car seat, food, medicine or product has been recalled. Scan a barcode or VIN, or search federal recall lists from the CPSC, FDA and NHTSA, updated daily.', canonical: '/', body: shell(inner, 'home'), nav: 'home', extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'RecallHound', url: cfg.origin + '/', potentialAction: { '@type': 'SearchAction', target: `${cfg.origin}/search/?q={query}`, 'query-input': 'required name=query' } })}</script>` }), { sitemap: true, lastmod: TODAY });
+<dl class="stats"><div><dt>Recalls tracked</dt><dd>${total}</dd></div><div><dt>Checked</dt><dd>Daily</dd></div><div><dt>Updated</dt><dd>${updated.replace(/, \d{4}$/, '')}</dd></div></dl>
+<p class="stats-src">From the CPSC, FDA and NHTSA</p></div></div></section>`;
+  const chips = `<div class="chips icons">${HOME_CHIPS.map((k) => `<a class="chip" href="${CATS[k].path}">${catIcon(k, 18)}${esc(CATS[k].label)}</a>`).join('')}</div>`;
+  const feed = `<section class="sec"><div class="sec-h"><h2>Fresh scent</h2><span>Updated ${updated}</span></div><ul class="list one">${fresh.map(rowHtml).join('')}</ul></section>`;
+  const browse = `<section class="sec"><div class="sec-h"><h2>Browse by kind</h2></div><ul class="tiles">${Object.entries(CATS).map(([k, c]) => `<li><a href="${c.path}"><span class="row-ic">${catIcon(k)}</span><span>${esc(c.label)}<small>${c.count.toLocaleString('en-US')} recalls</small></span></a></li>`).join('')}</ul>
+<a class="vin-card" href="/scan/?mode=vin"><b>Check your car by VIN</b><span>Scan the barcode in the driver's door jamb. The hound reads the make, model and year and lists NHTSA recalls for them.</span></a></section>`;
+  const body = `${top}<main id="main">${hero}<div class="wrap wide">${chips}<div class="home-cols">${feed}<div>${browse}</div></div>${footer()}</div></main>`;
+  write('/', page({ title: 'RecallHound: Is it recalled? Scan a barcode or VIN', desc: 'Check if a car, car seat, food, medicine or product has been recalled. Scan a barcode or VIN, or search federal recall lists from the CPSC, FDA and NHTSA, updated daily.', canonical: '/', body, nav: 'home', extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'RecallHound', url: cfg.origin + '/', potentialAction: { '@type': 'SearchAction', target: `${cfg.origin}/search/?q={query}`, 'query-input': 'required name=query' } })}</script>` }), { sitemap: true, lastmod: TODAY });
 }
 
 // ---------------------------------------------------------------- search, scan, my stuff, static pages
@@ -653,7 +660,7 @@ write('/offline/', page({ title: 'Offline', desc: 'You are offline.', noindex: t
   for (const [k, obj] of ushards) fs.writeFileSync(path.join(DIST, 'data/u', `${k}.json`), JSON.stringify(obj));
   fs.mkdirSync(path.join(DIST, 'data/d'), { recursive: true });
   for (let c = 0; c * CHUNK < all.length; c++) {
-    const docs = all.slice(c * CHUNK, (c + 1) * CHUNK).map((r) => [r.path, r.title, r.reasonShort, r.level, r.date, r.source]);
+    const docs = all.slice(c * CHUNK, (c + 1) * CHUNK).map((r) => [r.path, r.title, r.reasonShort, r.level, r.date, r.source, primaryCat(r.cats)]);
     fs.writeFileSync(path.join(DIST, 'data/d', `${c}.json`), JSON.stringify(docs));
   }
   log(`search: ${tokMap.size} tokens in ${shards.size} shards (${(bytes / 1e6).toFixed(1)} MB), ${upcMap.size} UPC keys`);

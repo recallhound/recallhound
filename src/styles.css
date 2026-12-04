@@ -214,3 +214,48 @@ body.scan-page{background:#0B1620;color:#fff}
 .ga[data-mode=desktop][data-browser=safari] .ga-mac{display:block}
 .ga[data-mode=desktop].has-prompt .ga-pc{display:block}
 .ga.has-prompt .ga-and ol{display:none}
+
+/* direction A: navy hero, category icons, wide layout */
+.navy{background:var(--navy);color:#fff}
+.top.on-dark .brand,.top.on-dark .top-links a{color:#fff}
+.top.on-dark .brand-mark{box-shadow:0 0 0 1.5px rgba(255,138,43,.55)}
+.top.on-dark .top-links a:hover,.top.on-dark .top-links a[aria-current=page]{background:rgba(255,255,255,.1)}
+.hero-a{padding:8px 0 30px;border-radius:0 0 28px 28px}
+.hero-a h1{font-size:40px;line-height:1.02;letter-spacing:-.03em;margin-top:8px}
+.hero-a h1 span{color:var(--orange)}
+.hero-a p{margin:12px 0 0;font-size:16px;line-height:1.45;color:#C9D6DF;max-width:34em}
+.hero-a .sniff{box-shadow:0 6px 0 var(--orange-dk)}
+.hero-a .searchbox{border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0}
+.stats div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}
+.stats dt{font-size:11px;color:#C9D6DF;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.stats dd{margin:2px 0 0;font:800 20px/1.1 var(--head);letter-spacing:-.02em}
+.stats-src{font-size:12px!important;margin-top:8px!important;color:#9FB2C0!important}
+.chips.icons{margin-top:18px}
+.chips.icons .chip{gap:7px}
+.chips.icons .chip svg{color:var(--orange-dk)}
+.chips.icons .chip:hover svg{color:var(--orange)}
+.row-ic{width:40px;height:40px;border-radius:12px;background:var(--navy);color:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.badge.sm{font-size:10px;padding:2px 5px;margin-right:6px;vertical-align:1px}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tiles a{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px;text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;min-height:60px}
+.tiles a:hover{box-shadow:0 0 0 2px var(--navy) inset}
+.tiles small{display:block;font-weight:500;font-size:12px;color:var(--ink3);margin-top:2px}
+.vin-card{display:block;margin-top:12px;background:var(--orange);color:var(--navy);border-radius:16px;padding:16px;text-decoration:none}
+.vin-card:hover{color:var(--navy);background:#ff9a47}
+.vin-card b{display:block;font:800 19px var(--head);letter-spacing:-.02em}
+.vin-card span{display:block;font-size:14px;margin-top:4px;line-height:1.4}
+.searching::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:sniffdots 1s steps(4) infinite}
+@keyframes sniffdots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+@media (prefers-reduced-motion:reduce){.searching::after{animation:none}}
+@media (min-width:760px){.hero-a h1{font-size:54px}}
+@media (min-width:960px){
+  .wrap.wide{max-width:1100px}
+  .hero-a .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:20px;padding-bottom:14px}
+  .hero-a h1{font-size:64px}
+  .hero-a .sniff{margin-top:0}
+  .home-cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;align-items:start}
+  .list:not(.one){display:grid;grid-template-columns:1fr 1fr}
+  .wide .ph p,.wide .prose,.wide .ga,.wide .empty{max-width:760px}
+  .tiles{grid-template-columns:1fr 1fr}
+}

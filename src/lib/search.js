@@ -1,3 +1,4 @@
+import { recallRow } from './icons.js';
 // Client-side search over the static index built by scripts/build.mjs.
 // /data/t/<2-char prefix>.json  -> { token: [docIndex, ...] }
 // /data/u/<2-digit prefix>.json -> { upcCore: [docIndex, ...] }
@@ -51,7 +52,7 @@ export async function docsFor(indexes) {
   return indexes
     .map((i) => {
       const d = byChunk.get(Math.floor(i / CHUNK))[i % CHUNK];
-      return d && { idx: i, path: d[0], title: d[1], sub: d[2], badge: d[3], date: d[4], source: d[5] };
+      return d && { idx: i, path: d[0], title: d[1], sub: d[2], badge: d[3], date: d[4], source: d[5], cat: d[6] };
     })
     .filter(Boolean);
 }
@@ -102,12 +103,6 @@ export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-export function badgeClass(b) {
-  if (/^CLASS I$|DO NOT DRIVE|PARK OUTSIDE|RECALLED/.test(b)) return 'b-1';
-  if (/^CLASS II$/.test(b)) return 'b-2';
-  return 'b-3';
-}
-
 export function fmtDate(iso) {
   if (!iso) return '';
   const [y, m, d] = iso.split('-').map(Number);
@@ -115,5 +110,5 @@ export function fmtDate(iso) {
 }
 
 export function rowHtml(d) {
-  return `<li><a class="row" href="${esc(d.path)}"><span class="badge ${badgeClass(d.badge)}">${esc(d.badge)}</span><span class="row-t"><b>${esc(d.title)}</b><span>${esc(d.sub)}</span><small>${esc(d.source)} · ${esc(fmtDate(d.date))}</small></span></a></li>`;
+  return recallRow({ ...d, date: fmtDate(d.date) });
 }
