@@ -1,35 +1,35 @@
 {
   "sources": {
     "cpsc": {
-      "lastAttempt": "2026-12-04T02:24:08.241Z",
+      "lastAttempt": "2026-12-04T10:21:54.417Z",
       "ok": true,
-      "lastSuccess": "2026-12-04T02:24:09.891Z",
+      "lastSuccess": "2026-12-04T10:22:06.632Z",
       "count": 10105
     },
     "fda-food": {
-      "lastAttempt": "2026-12-04T02:24:08.241Z",
+      "lastAttempt": "2026-12-04T10:21:54.417Z",
       "ok": true,
-      "lastSuccess": "2026-12-04T02:24:12.719Z",
+      "lastSuccess": "2026-12-04T10:22:09.886Z",
       "count": 7984
     },
     "fda-drug": {
-      "lastAttempt": "2026-12-04T02:24:08.241Z",
+      "lastAttempt": "2026-12-04T10:21:54.417Z",
       "ok": true,
-      "lastSuccess": "2026-12-04T02:24:14.368Z",
+      "lastSuccess": "2026-12-04T10:22:11.759Z",
       "count": 4772
     },
     "fda-device": {
-      "lastAttempt": "2026-12-04T02:24:08.241Z",
+      "lastAttempt": "2026-12-04T10:21:54.417Z",
       "ok": true,
-      "lastSuccess": "2026-12-04T02:24:45.244Z",
+      "lastSuccess": "2026-12-04T10:22:48.489Z",
       "count": 15240
     },
     "nhtsa": {
-      "lastAttempt": "2026-12-04T02:24:08.241Z",
+      "lastAttempt": "2026-12-04T10:21:54.417Z",
       "ok": true,
-      "lastSuccess": "2026-12-04T02:24:48.611Z",
-      "count": 15458
+      "lastSuccess": "2026-12-04T10:22:52.578Z",
+      "count": 15463
     }
   },
-  "lastRun": "2026-12-04T02:24:08.241Z"
+  "lastRun": "2026-12-04T10:21:54.417Z"
 }
