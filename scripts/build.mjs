@@ -729,6 +729,7 @@ ${Object.values(CATS).map((c) => `- [${c.label}](${cfg.origin}${c.path})`).join(
 - [NHTSA recalls](${AGENCY.NHTSA.home})
 `
   );
+  fs.writeFileSync(path.join(DIST, `${cfg.indexNowKey}.txt`), cfg.indexNowKey);
   if (cfg.adsenseClient) fs.writeFileSync(path.join(DIST, 'ads.txt'), `google.com, ${cfg.adsenseClient.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
 
   const newest = {};

@@ -91,3 +91,27 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tell Bing (IndexNow) which recall pages are new or changed, now that they are live.
+  # Fingerprints from the last run are kept in the Actions cache. Never fails the run.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: _artifact
+      - run: mkdir -p _site && tar -xf _artifact/artifact.tar -C _site
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - run: python3 scripts/indexnow.py _site --origin "${{ vars.SITE_ORIGIN || 'https://recallhound.com' }}" --key c58f74e3949f48ec30c262e7faf96559 --state .indexnow/state.json.gz
+      - uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-${{ github.run_id }}

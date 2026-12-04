@@ -7,4 +7,6 @@ export default {
   adSlotDetail: process.env.ADSENSE_SLOT_DETAIL || '',
   adSlotList: process.env.ADSENSE_SLOT_LIST || '',
   pageSize: 50,
+  // IndexNow key (public by design): published as /<key>.txt; scripts/indexnow.py uses the same value in the workflow.
+  indexNowKey: 'c58f74e3949f48ec30c262e7faf96559',
 };
