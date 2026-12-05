@@ -1,4 +1,4 @@
-// RecallHound service worker. Pages and data: network first (recalls change daily), cached copy when offline.
+// RecallBeagle service worker. Pages and data: network first (recalls change daily), cached copy when offline.
 // Hashed assets: cache first.
 const VERSION = '__VERSION__';
 const PRECACHE = __PRECACHE__;

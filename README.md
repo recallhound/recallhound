@@ -1,4 +1,4 @@
-# RecallHound
+# RecallBeagle
 
 Static recall-lookup site built from CPSC, openFDA and NHTSA data. Recall lookup for cars, products, food and medicine.
 
@@ -9,7 +9,7 @@ Static recall-lookup site built from CPSC, openFDA and NHTSA data. Recall lookup
 | `npm run fetch` | Pulls all sources into `data/cache/` (keeps last good data per source on failure). `FULL=1` forces a full FDA re-pull; `ONLY=cpsc,nhtsa` limits sources. |
 | `npm run build` | Generates the whole site into `dist/` (~64k pages, ~20 s). |
 | `npm run serve` | Local preview at http://localhost:4173. |
-| `npm run health` | Daily health check against `SITE_ORIGIN` (default https://recallhound.com). Prints `All clear: site is up and working` or one line per problem. |
+| `npm run health` | Daily health check against `SITE_ORIGIN` (default https://recallbeagle.com). Prints `All clear: site is up and working` or one line per problem. |
 
 ## Hosting
 
@@ -18,7 +18,7 @@ GitHub Pages, deployed by `.github/workflows/refresh.yml` daily at 09:17 UTC and
 Repository settings the workflow reads:
 
 - Secret `OPENFDA_API_KEY` (optional, raises openFDA rate limits; free at https://open.fda.gov/apis/authentication/)
-- Variables `CNAME` (`recallhound.com`), `SITE_ORIGIN`, `CONTACT_EMAIL`, and after AdSense approval `ADSENSE_CLIENT`, `ADSENSE_SLOT_DETAIL`, `ADSENSE_SLOT_LIST`
+- Variables `CNAME` (`recallbeagle.com`), `SITE_ORIGIN`, `CONTACT_EMAIL`, and after AdSense approval `ADSENSE_CLIENT`, `ADSENSE_SLOT_DETAIL`, `ADSENSE_SLOT_LIST`
 
 ## Layout
 

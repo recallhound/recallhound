@@ -177,7 +177,7 @@ async function handleUpc(code) {
     const hits = await lookupUpc(code);
     if (hits.length) {
       sheet.innerHTML = `
-        <div class="sheet-h"><span class="sheet-ic hit">${ICON_WARN}</span><span><b>The hound found a match</b><span>Barcode ${esc(code)} appears in ${hits.length === 1 ? 'a recall' : `${hits.length} recalls`}</span></span></div>
+        <div class="sheet-h"><span class="sheet-ic hit">${ICON_WARN}</span><span><b>The beagle found a match</b><span>Barcode ${esc(code)} appears in ${hits.length === 1 ? 'a recall' : `${hits.length} recalls`}</span></span></div>
         ${hits.length === 1 ? `<a class="btn btn-navy btn-block" href="${esc(hits[0].path)}">See the recall</a>` : ''}
         <ul class="list">${hits.slice(0, 8).map(rowHtml).join('')}</ul>
         <p>Check the lot number, size and dates on the recall page against your package. A recall can cover only some lots.</p>
@@ -245,7 +245,7 @@ async function showVehicle({ year, make, model, vin }) {
     })
     .join('');
   sheet.innerHTML = list.length
-    ? `<div class="sheet-h"><span class="sheet-ic hit">${ICON_WARN}</span><span><b>The hound found ${list.length} recall${list.length === 1 ? '' : 's'}</b><span>${esc(name)}${vin ? ` · VIN ${esc(vin)}` : ''}</span></span></div>
+    ? `<div class="sheet-h"><span class="sheet-ic hit">${ICON_WARN}</span><span><b>The beagle found ${list.length} recall${list.length === 1 ? '' : 's'}</b><span>${esc(name)}${vin ? ` · VIN ${esc(vin)}` : ''}</span></span></div>
        <ul class="list">${rows}</ul>
        <p>These recalls cover this model year. To see whether this exact car still needs a repair, enter the VIN at <a href="https://www.nhtsa.gov/recalls">NHTSA's VIN lookup</a> or call a dealer.</p>
        <button class="btn btn-ghost btn-block" type="button" data-save='${save}'><span data-label>Save to My stuff</span></button>

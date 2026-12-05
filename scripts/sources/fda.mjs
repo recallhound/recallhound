@@ -1,5 +1,5 @@
 // openFDA enforcement reports: food, drugs, medical devices.
-// One RecallHound page per FDA recall event (an event groups the products one firm recalled together).
+// One RecallBeagle page per FDA recall event (an event groups the products one firm recalled together).
 import path from 'node:path';
 import { fetchWithRetry, ymd, slugify, tidyCase, upcCores, extractUpcs, readJsonGz, writeJsonGz, CACHE_DIR, log } from '../lib/util.mjs';
 

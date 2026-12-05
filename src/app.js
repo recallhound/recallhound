@@ -16,7 +16,7 @@ if (out) {
   if (input) input.value = q;
   const status = document.getElementById('search-status');
   if (q.trim()) {
-    document.title = `${q} recalls · RecallHound`;
+    document.title = `${q} recalls · RecallBeagle`;
     status.textContent = 'Sniffing';
     status.classList.add('searching');
     search(q)
@@ -30,7 +30,7 @@ if (out) {
           return;
         }
         status.textContent = upc
-          ? `The hound found a match for barcode ${q}.`
+          ? `The beagle found a match for barcode ${q}.`
           : `${total.toLocaleString('en-US')} recall${total === 1 ? '' : 's'} found${total > results.length ? `, showing the newest ${results.length}` : ''}.`;
         out.innerHTML = results.map(rowHtml).join('');
       })

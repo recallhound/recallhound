@@ -23,4 +23,4 @@ http
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
     fs.createReadStream(file).pipe(res);
   })
-  .listen(port, () => console.log(`RecallHound preview on http://localhost:${port}`));
+  .listen(port, () => console.log(`RecallBeagle preview on http://localhost:${port}`));

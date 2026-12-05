@@ -118,13 +118,13 @@ await sharp(logoSvg('#0F2436', 40)).resize(180, 180).png().toFile(path.join(DIST
 await sharp(logoSvg()).resize(32, 32).png().toFile(path.join(DIST, 'favicon-32.png'));
 fs.writeFileSync(path.join(DIST, 'favicon.svg'), logoSvg());
 // Social share image
-await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#0F2436"/><g transform="translate(90 170) scale(12)" fill="none" stroke="#FF8A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9c0-3 2-5 5-5h3l4 3h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-3l-1 3v5H9v-4H7"/><path d="M5 9l-2 5 3 1"/></g><text x="430" y="300" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="92" fill="#fff">RecallHound</text><text x="434" y="380" font-family="Helvetica, Arial, sans-serif" font-size="40" fill="#EAF0F3">Is it recalled? Let the hound sniff.</text></svg>`)).png().toFile(path.join(DIST, 'og.png'));
+await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#0F2436"/><g transform="translate(90 170) scale(12)" fill="none" stroke="#FF8A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9c0-3 2-5 5-5h3l4 3h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-3l-1 3v5H9v-4H7"/><path d="M5 9l-2 5 3 1"/></g><text x="430" y="300" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="92" fill="#fff">RecallBeagle</text><text x="434" y="380" font-family="Helvetica, Arial, sans-serif" font-size="40" fill="#EAF0F3">Is it recalled? Let the beagle sniff.</text></svg>`)).png().toFile(path.join(DIST, 'og.png'));
 
 fs.writeFileSync(
   path.join(DIST, 'manifest.webmanifest'),
   JSON.stringify({
-    name: 'RecallHound',
-    short_name: 'RecallHound',
+    name: 'RecallBeagle',
+    short_name: 'RecallBeagle',
     description: 'Check if a car, product, food or medicine has been recalled. Scan a barcode or VIN.',
     start_url: '/?source=pwa',
     scope: '/',
@@ -150,7 +150,7 @@ function adSlot(slot) {
 }
 
 function page({ title, desc, canonical, body, nav = '', bodyClass = '', script = A.app, noindex = false, extraHead = '' }) {
-  const fullTitle = title.includes('RecallHound') ? title : `${title} · RecallHound`;
+  const fullTitle = title.includes('RecallBeagle') ? title : `${title} · RecallBeagle`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -167,7 +167,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="RecallHound">
+<meta name="apple-mobile-web-app-title" content="RecallBeagle">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(clipText(desc, 200))}">
@@ -193,7 +193,7 @@ ${cfg.cfAnalyticsToken ? `<script defer src="https://static.cloudflareinsights.c
 
 function topBar(active = '', dark = false) {
   const l = (href, label, key) => `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `<header class="top${dark ? ' on-dark' : ''}"><a class="brand" href="/" aria-label="RecallHound home"><span class="brand-mark">${ICONS.hound()}</span><span class="brand-name">RecallHound</span></a>
+  return `<header class="top${dark ? ' on-dark' : ''}"><a class="brand" href="/" aria-label="RecallBeagle home"><span class="brand-mark">${ICONS.hound()}</span><span class="brand-name">RecallBeagle</span></a>
 <nav class="top-links" aria-label="Main">${l('/scan/', 'Scan', 'scan')}${l('/cars/', 'Cars', 'cars')}${l('/food/', 'Food', 'food')}${l('/medicine/', 'Medicine', 'medicine')}${l('/products/', 'Products', 'products')}${l('/my-stuff/', 'My stuff', 'mine')}</nav></header>`;
 }
 
@@ -204,7 +204,7 @@ function bottomNav(active) {
 
 function footer() {
   return `<footer class="foot"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cars/">Cars</a><a href="/baby-gear/">Baby gear</a><a href="/food/">Food</a><a href="/medicine/">Medicine</a><a href="/pet-food/">Pet food</a><a href="/medical-devices/">Medical devices</a><a href="/products/">Products</a><a href="/app/">Get the app</a>
-<p>RecallHound republishes public recall information from the CPSC, FDA and NHTSA. It is not affiliated with any government agency. Always check the official notice.</p></footer>`;
+<p>RecallBeagle republishes public recall information from the CPSC, FDA and NHTSA. It is not affiliated with any government agency. Always check the official notice.</p></footer>`;
 }
 
 const shell = (inner, active = '') => `<div class="wrap wide">${topBar(active)}<main id="main">${inner}${footer()}</main></div>`;
@@ -338,7 +338,7 @@ ${notes}
 <button class="btn btn-orange btn-block" type="button" data-save="${save}"><span data-label>Save to My stuff</span></button>
 <a class="btn btn-ghost btn-block" href="${esc(r.sourceUrl)}" rel="noopener">Read the official ${ag.short} record</a>
 </div>
-<p class="disclaimer">Source: ${ag.long}. RecallHound shows what the agency published and does not add to it. Details can change; the official record is the final word. Page updated ${fmtDate(TODAY)}.</p>
+<p class="disclaimer">Source: ${ag.long}. RecallBeagle shows what the agency published and does not add to it. Details can change; the official record is the final word. Page updated ${fmtDate(TODAY)}.</p>
 ${footer()}
 </main></div>`;
   const descText = `${r.title}: ${r.reasonShort}. ${r.source} recall${r.date ? ` from ${fmtDate(r.date)}` : ''}${r.firm ? `, ${r.firm}` : ''}. What happened, what to do and the official source.`;
@@ -360,13 +360,13 @@ ${footer()}
         ...(r.firm ? { manufacturer: { '@type': 'Organization', name: r.firm } } : {}),
         ...(/^\d{8,14}$/.test(r.upcs?.[0] || '') ? { gtin: r.upcs[0] } : {}),
       },
-      publisher: { '@type': 'Organization', name: 'RecallHound', url: cfg.origin + '/' },
+      publisher: { '@type': 'Organization', name: 'RecallBeagle', url: cfg.origin + '/' },
     },
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'RecallHound', item: cfg.origin + '/' },
+        { '@type': 'ListItem', position: 1, name: 'RecallBeagle', item: cfg.origin + '/' },
         ...(CATS[pCat] ? [{ '@type': 'ListItem', position: 2, name: CATS[pCat].label, item: cfg.origin + CATS[pCat].path }] : []),
         { '@type': 'ListItem', position: CATS[pCat] ? 3 : 2, name: clipText(r.title, 80), item: cfg.origin + r.path },
       ],
@@ -507,7 +507,7 @@ ${sections}${noYear.length ? `<section class="sec"><div class="sec-h"><h2>Model 
   const total = all.length.toLocaleString('en-US');
   const updated = fmtDate((lastData || TODAY).slice(0, 10));
   const top = `<div class="navy"><div class="wrap wide">${topBar('home', true)}</div></div>`;
-  const hero = `<section class="navy hero-a"><div class="wrap wide"><div class="hero-l"><h1>Is it recalled?<br><span>Let the hound sniff.</span></h1><p>Cars, car seats, food and medicine, checked against federal recall lists every day.</p></div>
+  const hero = `<section class="navy hero-a"><div class="wrap wide"><div class="hero-l"><h1>Is it recalled?<br><span>Let the beagle sniff.</span></h1><p>Cars, car seats, food and medicine, checked against federal recall lists every day.</p></div>
 <div class="hero-r"><a class="sniff" href="/scan/"><span class="sniff-ic">${ICONS.scan('#FF8A2B', 30)}</span><span class="sniff-t"><b>Sniff it out</b><span>Scan a barcode or a car's VIN</span></span></a>
 ${searchForm()}
 <dl class="stats"><div><dt>Recalls tracked</dt><dd>${total}</dd></div><div><dt>Checked</dt><dd>Daily</dd></div><div><dt>Updated</dt><dd>${updated.replace(/, \d{4}$/, '')}</dd></div></dl>
@@ -515,9 +515,9 @@ ${searchForm()}
   const chips = `<div class="chips icons">${HOME_CHIPS.map((k) => `<a class="chip" href="${CATS[k].path}">${catIcon(k, 18)}${esc(CATS[k].label)}</a>`).join('')}</div>`;
   const feed = `<section class="sec"><div class="sec-h"><h2>Fresh scent</h2><span>Updated ${updated}</span></div><ul class="list one">${fresh.map(rowHtml).join('')}</ul></section>`;
   const browse = `<section class="sec"><div class="sec-h"><h2>Browse by kind</h2></div><ul class="tiles">${Object.entries(CATS).map(([k, c]) => `<li><a href="${c.path}"><span class="row-ic">${catIcon(k)}</span><span>${esc(c.label)}<small>${c.count.toLocaleString('en-US')} recalls</small></span></a></li>`).join('')}</ul>
-<a class="vin-card" href="/scan/?mode=vin"><b>Check your car by VIN</b><span>Scan the barcode in the driver's door jamb. The hound reads the make, model and year and lists NHTSA recalls for them.</span></a></section>`;
+<a class="vin-card" href="/scan/?mode=vin"><b>Check your car by VIN</b><span>Scan the barcode in the driver's door jamb. The beagle reads the make, model and year and lists NHTSA recalls for them.</span></a></section>`;
   const body = `${top}<main id="main">${hero}<div class="wrap wide">${chips}<div class="home-cols">${feed}<div>${browse}</div></div>${footer()}</div></main>`;
-  write('/', page({ title: 'RecallHound: Is it recalled? Scan a barcode or VIN', desc: 'Check if a car, car seat, food, medicine or product has been recalled. Scan a barcode or VIN, or search federal recall lists from the CPSC, FDA and NHTSA, updated daily.', canonical: '/', body, nav: 'home', extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'RecallHound', url: cfg.origin + '/', potentialAction: { '@type': 'SearchAction', target: `${cfg.origin}/search/?q={query}`, 'query-input': 'required name=query' } })}</script>` }), { sitemap: true, lastmod: TODAY });
+  write('/', page({ title: 'RecallBeagle: Is it recalled? Scan a barcode or VIN', desc: 'Check if a car, car seat, food, medicine or product has been recalled. Scan a barcode or VIN, or search federal recall lists from the CPSC, FDA and NHTSA, updated daily.', canonical: '/', body, nav: 'home', extraHead: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'RecallBeagle', url: cfg.origin + '/', potentialAction: { '@type': 'SearchAction', target: `${cfg.origin}/search/?q={query}`, 'query-input': 'required name=query' } })}</script>` }), { sitemap: true, lastmod: TODAY });
 }
 
 // ---------------------------------------------------------------- search, scan, my stuff, static pages
@@ -529,7 +529,7 @@ write('/search/', page({
   body: shell(`<div class="ph"><h1>Search recalls</h1></div>${searchForm('', false)}
 <p class="status" id="search-status" role="status"></p>
 <ul class="list" id="results"></ul>
-<div class="empty" id="noresults" hidden><h2>No recalls found for this search</h2><p>RecallHound found no recalls matching “<span id="noresults-q"></span>”. That does not mean no recall exists.</p><ul><li>Try the product name, brand, model number or lot number.</li><li>Try fewer words, or a different spelling.</li><li>For a car, scan or type the VIN on the <a href="/scan/?mode=vin">scanner</a>.</li></ul><p>Official lists: <a href="https://www.cpsc.gov/Recalls">CPSC</a> · <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts">FDA</a> · <a href="https://www.fsis.usda.gov/recalls">USDA (meat, poultry, eggs)</a> · <a href="https://www.nhtsa.gov/recalls">NHTSA</a></p></div>`),
+<div class="empty" id="noresults" hidden><h2>No recalls found for this search</h2><p>RecallBeagle found no recalls matching “<span id="noresults-q"></span>”. That does not mean no recall exists.</p><ul><li>Try the product name, brand, model number or lot number.</li><li>Try fewer words, or a different spelling.</li><li>For a car, scan or type the VIN on the <a href="/scan/?mode=vin">scanner</a>.</li></ul><p>Official lists: <a href="https://www.cpsc.gov/Recalls">CPSC</a> · <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts">FDA</a> · <a href="https://www.fsis.usda.gov/recalls">USDA (meat, poultry, eggs)</a> · <a href="https://www.nhtsa.gov/recalls">NHTSA</a></p></div>`),
 }));
 
 write('/scan/', page({
@@ -558,18 +558,18 @@ write('/my-stuff/', page({
   body: shell(`<div class="ph"><h1>My stuff</h1><p>Recalls and cars you saved. They stay on this device only.</p></div><ul class="list" id="mystuff"></ul><div class="empty" id="mystuff-empty" hidden><h2>Nothing saved yet</h2><p>Tap “Save to My stuff” on a recall, or save your car after a VIN scan. Saved cars are checked against NHTSA each time you open this page.</p><p><a class="btn btn-orange" href="/scan/?mode=vin">Scan my VIN</a></p></div>`, 'mine'),
 }));
 
-// "Get the app": steps to add RecallHound to a home screen. Linked from the footer; not in the sitemap.
+// "Get the app": steps to add RecallBeagle to a home screen. Linked from the footer; not in the sitemap.
 {
   const K = (t) => `<b class="ga-key">${t}</b>`;
   const SHARE = `<svg class="ga-icon" viewBox="0 0 20 24" width="16" height="19" role="img" aria-label="Share button"><path d="M10 2v13M5.5 6.5 10 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10H3.5v12h13V10h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
-  const inner = `<div class="ga-hero"><img src="/icons/icon-192.png" alt="" width="84" height="84"><div class="ph"><h1>Get the app</h1><p>Keep the hound in your pocket. Put RecallHound on your home screen and one tap opens the barcode and VIN scanner. No app store, nothing to pay.</p></div></div>
+  const inner = `<div class="ga-hero"><img src="/icons/icon-192.png" alt="" width="84" height="84"><div class="ph"><h1>Get the app</h1><p>Keep the beagle in your pocket. Put RecallBeagle on your home screen and one tap opens the barcode and VIN scanner. No app store, nothing to pay.</p></div></div>
 <div class="ga" id="ga" data-url="${cfg.origin}/app/">
 <section class="ga-box ga-only ga-done" aria-live="polite"><h2>You're all set</h2>
-<p>RecallHound is on your home screen. Tap its icon any time to sniff out a recall.</p><p><a class="btn btn-orange" href="/scan/">Sniff it out</a></p></section>
+<p>RecallBeagle is on your home screen. Tap its icon any time to sniff out a recall.</p><p><a class="btn btn-orange" href="/scan/">Sniff it out</a></p></section>
 <section class="ga-box ga-only ga-inapp"><h2>Open this page in your browser first</h2>
 <p>You're reading this inside <span id="gaInApp">another app</span>, which can't add icons to your home screen. Tap the menu (${K('⋯')} or ${K('⋮')}) and choose ${K('Open in browser')} (it may say ${K('Open in Safari')} or ${K('Open in Chrome')}). Or copy the link below and paste it into your browser.</p></section>
 <section class="ga-box ga-only ga-desk"><h2>Open this on your phone</h2>
-<p>The scanner works best on a phone. On your phone, go to <b>recallhound.com/app</b> and follow the steps there, or use the buttons below to send yourself the link.</p>
+<p>The scanner works best on a phone. On your phone, go to <b>recallbeagle.com/app</b> and follow the steps there, or use the buttons below to send yourself the link.</p>
 <div class="ga-mac"><p>To put it in this Mac's Dock: in Safari, choose ${K('File')} → ${K('Add to Dock')}, then click ${K('Add')}.</p></div>
 <div class="ga-pc"><p>Or add it to this computer:</p><p class="ga-install" hidden><button type="button" class="btn btn-orange ga-install">Add to home screen</button></p></div></section>
 <section class="ga-box ga-and"><h2>On Android</h2>
@@ -584,64 +584,64 @@ write('/my-stuff/', page({
 <li>Tap ${K('Add to Home Screen')}.</li><li>Tap ${K('Add')}.</li></ol></section>
 <p class="ga-share"><button type="button" class="btn btn-navy" id="gaShare" hidden>Share this page</button><button type="button" class="btn btn-ghost" id="gaCopy">Copy link</button></p>
 </div>`;
-  write('/app/', page({ title: 'Get the app', desc: 'Add RecallHound to your phone’s home screen: one tap opens the barcode and VIN recall scanner. No app store needed.', canonical: '/app/', body: shell(inner) }));
+  write('/app/', page({ title: 'Get the app', desc: 'Add RecallBeagle to your phone’s home screen: one tap opens the barcode and VIN recall scanner. No app store needed.', canonical: '/app/', body: shell(inner) }));
 }
 
 const staticPage = (url, title, desc, html) => write(url, page({ title, desc, canonical: url, body: shell(`<div class="ph"><h1>${esc(title)}</h1></div><div class="prose">${html}</div>`) }), { sitemap: true, lastmod: TODAY });
 
-staticPage('/about/', 'About RecallHound', 'What RecallHound is and where its recall data comes from.', `
-<p>RecallHound is a free tool for checking whether a car, product, food or medicine has been recalled. Search by name, or scan a barcode or VIN with your phone.</p>
+staticPage('/about/', 'About RecallBeagle', 'What RecallBeagle is and where its recall data comes from.', `
+<p>RecallBeagle is a free tool for checking whether a car, product, food or medicine has been recalled. Search by name, or scan a barcode or VIN with your phone.</p>
 <h2>Where the data comes from</h2>
-<p>Every recall on RecallHound comes from a U.S. government source, and every recall page links to it:</p>
+<p>Every recall on RecallBeagle comes from a U.S. government source, and every recall page links to it:</p>
 <p><b>CPSC</b> (U.S. Consumer Product Safety Commission): toys, cribs, appliances, furniture and other consumer products, through the <a href="https://www.saferproducts.gov/">SaferProducts.gov</a> recall data service.<br>
 <b>FDA</b> (U.S. Food and Drug Administration): food, drug and medical device recalls from the weekly FDA Enforcement Report, through <a href="https://open.fda.gov/">openFDA</a>.<br>
 <b>NHTSA</b> (National Highway Traffic Safety Administration): vehicle, tire, equipment and car seat recalls, from NHTSA's public recall data and its <a href="https://vpic.nhtsa.dot.gov/api/">vPIC</a> VIN decoder.</p>
-<p>RecallHound checks these sources every day. Meat, poultry and egg recalls from USDA are not included yet; see <a href="https://www.fsis.usda.gov/recalls">USDA FSIS</a> for those.</p>
-<h2>What RecallHound does and doesn't do</h2>
-<p>RecallHound reports what the agency published. It does not rate products or companies. If a search or scan finds no recall, that only means none of these lists matched; it is not a statement that a product is safe. Recall notices often leave out barcodes, so try searching by name, model or lot number too.</p>
-<p>RecallHound is not affiliated with, or endorsed by, any government agency. It is supported by ads.</p>
+<p>RecallBeagle checks these sources every day. Meat, poultry and egg recalls from USDA are not included yet; see <a href="https://www.fsis.usda.gov/recalls">USDA FSIS</a> for those.</p>
+<h2>What RecallBeagle does and doesn't do</h2>
+<p>RecallBeagle reports what the agency published. It does not rate products or companies. If a search or scan finds no recall, that only means none of these lists matched; it is not a statement that a product is safe. Recall notices often leave out barcodes, so try searching by name, model or lot number too.</p>
+<p>RecallBeagle is not affiliated with, or endorsed by, any government agency. It is supported by ads.</p>
 <p>Data as of ${fmtDate(TODAY)}: ${all.length.toLocaleString('en-US')} recalls.</p>`);
 
-staticPage('/privacy/', 'Privacy policy', 'How RecallHound handles your information.', `
+staticPage('/privacy/', 'Privacy policy', 'How RecallBeagle handles your information.', `
 <p>Last updated ${fmtDate('2026-12-04')}.</p>
 <h2>What we collect</h2>
-<p>RecallHound does not ask you to create an account. Searches run in your browser against files on our server; we do not store your search terms in a database. Like most websites, our host keeps standard server logs (such as IP address, browser type and pages requested) for security and reliability.</p>
+<p>RecallBeagle does not ask you to create an account. Searches run in your browser against files on our server; we do not store your search terms in a database. Like most websites, our host keeps standard server logs (such as IP address, browser type and pages requested) for security and reliability.</p>
 <h2>The camera</h2>
 <p>The scanner uses your camera only while the scanner screen is open, and only after you allow it. Barcodes are read on your device. Video and photos are never uploaded. When you scan or type a VIN, the VIN is sent to NHTSA's public services (vpic.nhtsa.dot.gov and api.nhtsa.gov) to decode it and look up recalls.</p>
 <h2>My stuff</h2>
 <p>Items you save to “My stuff” are stored in your browser's local storage on your device. We never receive them. Saved cars are re-checked by sending the make, model and year to NHTSA.</p>
 <h2>Advertising and cookies</h2>
-<p>RecallHound shows ads through Google AdSense. Google and its partners may use cookies or similar technologies to show ads based on your visits to this and other websites. You can learn how Google uses this information at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> and turn off personalized ads at <a href="https://adssettings.google.com/">Google Ad Settings</a>. Where the law requires, you will be asked for consent first.</p>
-${cfg.cfAnalyticsToken ? '<h2>Visitor counts</h2>\n<p>RecallHound counts visits with Cloudflare Web Analytics, which does not use cookies and does not track you across other websites. It records pages viewed, the referring site, browser type and country.</p>\n' : ''}<h2>Fonts</h2>
+<p>RecallBeagle shows ads through Google AdSense. Google and its partners may use cookies or similar technologies to show ads based on your visits to this and other websites. You can learn how Google uses this information at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> and turn off personalized ads at <a href="https://adssettings.google.com/">Google Ad Settings</a>. Where the law requires, you will be asked for consent first.</p>
+${cfg.cfAnalyticsToken ? '<h2>Visitor counts</h2>\n<p>RecallBeagle counts visits with Cloudflare Web Analytics, which does not use cookies and does not track you across other websites. It records pages viewed, the referring site, browser type and country.</p>\n' : ''}<h2>Fonts</h2>
 <p>Pages load fonts from Google Fonts, which receives your IP address when the fonts load.</p>
 <h2>Children</h2>
-<p>RecallHound is not directed to children under 13 and does not knowingly collect their personal information.</p>
+<p>RecallBeagle is not directed to children under 13 and does not knowingly collect their personal information.</p>
 <h2>Contact</h2>
 <p>Questions about privacy: <a href="mailto:${cfg.contactEmail}">${cfg.contactEmail}</a>.</p>`);
 
-staticPage('/terms/', 'Terms of use', 'Terms for using RecallHound.', `
+staticPage('/terms/', 'Terms of use', 'Terms for using RecallBeagle.', `
 <p>Last updated ${fmtDate('2026-12-04')}.</p>
-<p>RecallHound provides recall information published by U.S. government agencies (CPSC, FDA and NHTSA) for general information. By using the site you agree to these terms.</p>
+<p>RecallBeagle provides recall information published by U.S. government agencies (CPSC, FDA and NHTSA) for general information. By using the site you agree to these terms.</p>
 <h2>No guarantee</h2>
-<p>We work to show recall information accurately and promptly, but agency data can be incomplete, delayed or changed after publication, and our matching of barcodes and names can miss recalls. RecallHound is provided “as is,” without warranties of any kind. A search or scan with no match does not mean a product is safe or free of recalls. Always check the official agency notice, the manufacturer, or a professional (for example a doctor, pharmacist or car dealer) before acting.</p>
+<p>We work to show recall information accurately and promptly, but agency data can be incomplete, delayed or changed after publication, and our matching of barcodes and names can miss recalls. RecallBeagle is provided “as is,” without warranties of any kind. A search or scan with no match does not mean a product is safe or free of recalls. Always check the official agency notice, the manufacturer, or a professional (for example a doctor, pharmacist or car dealer) before acting.</p>
 <h2>Not medical or legal advice</h2>
-<p>Nothing on RecallHound is medical, legal or safety advice. If you think a product has harmed you, contact a medical professional and report it to the relevant agency.</p>
+<p>Nothing on RecallBeagle is medical, legal or safety advice. If you think a product has harmed you, contact a medical professional and report it to the relevant agency.</p>
 <h2>Agency content</h2>
-<p>Recall descriptions, hazards and remedies are the agencies' words, shown with a link to the source. Company names appear because the agency named them in its recall notice. RecallHound makes no claims about any company beyond what the agency published.</p>
+<p>Recall descriptions, hazards and remedies are the agencies' words, shown with a link to the source. Company names appear because the agency named them in its recall notice. RecallBeagle makes no claims about any company beyond what the agency published.</p>
 <h2>Limitation of liability</h2>
-<p>To the fullest extent the law allows, RecallHound and its owner are not liable for any loss or damage arising from use of the site or reliance on its information.</p>
+<p>To the fullest extent the law allows, RecallBeagle and its owner are not liable for any loss or damage arising from use of the site or reliance on its information.</p>
 <h2>Changes</h2>
 <p>We may update these terms. The date at the top shows the latest version.</p>
 <h2>Contact</h2>
 <p><a href="mailto:${cfg.contactEmail}">${cfg.contactEmail}</a></p>`);
 
-staticPage('/contact/', 'Contact', 'How to reach RecallHound.', `
+staticPage('/contact/', 'Contact', 'How to reach RecallBeagle.', `
 <p>Spotted an error, or a recall that looks out of date? Email <a href="mailto:${cfg.contactEmail}">${cfg.contactEmail}</a>. Please include the page link.</p>
-<p>RecallHound shows what the agencies published. To correct the underlying recall record, contact the agency that issued it: <a href="https://www.cpsc.gov/About-CPSC/Contact-Information">CPSC</a>, <a href="https://www.fda.gov/about-fda/contact-fda">FDA</a> or <a href="https://www.nhtsa.gov/report-a-safety-problem">NHTSA</a>.</p>
+<p>RecallBeagle shows what the agencies published. To correct the underlying recall record, contact the agency that issued it: <a href="https://www.cpsc.gov/About-CPSC/Contact-Information">CPSC</a>, <a href="https://www.fda.gov/about-fda/contact-fda">FDA</a> or <a href="https://www.nhtsa.gov/report-a-safety-problem">NHTSA</a>.</p>
 <p>To report an unsafe product: <a href="https://www.saferproducts.gov/">SaferProducts.gov</a> (consumer products), <a href="https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program">FDA MedWatch</a> (drugs and devices), <a href="https://www.safetyreporting.hhs.gov/">Safety Reporting Portal</a> (food) or <a href="https://www.nhtsa.gov/report-a-safety-problem">NHTSA</a> (vehicles).</p>`);
 
-write('/404.html', page({ title: 'Page not found', desc: 'Page not found.', noindex: true, body: shell(`<div class="ph"><h1>The hound lost the trail</h1><p>That page doesn't exist. Try a search.</p></div>${searchForm()}`) }));
-write('/offline/', page({ title: 'Offline', desc: 'You are offline.', noindex: true, body: shell(`<div class="ph"><h1>No connection</h1><p>The hound needs the internet to check recalls. Reconnect and try again.</p></div>`) }));
+write('/404.html', page({ title: 'Page not found', desc: 'Page not found.', noindex: true, body: shell(`<div class="ph"><h1>The beagle lost the trail</h1><p>That page doesn't exist. Try a search.</p></div>${searchForm()}`) }));
+write('/offline/', page({ title: 'Offline', desc: 'You are offline.', noindex: true, body: shell(`<div class="ph"><h1>No connection</h1><p>The beagle needs the internet to check recalls. Reconnect and try again.</p></div>`) }));
 
 // ---------------------------------------------------------------- search index
 {
@@ -711,17 +711,17 @@ write('/offline/', page({ title: 'Offline', desc: 'You are offline.', noindex: t
   fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /search/\nDisallow: /my-stuff/\n\nSitemap: ${cfg.origin}/sitemap.xml\n`);
   fs.writeFileSync(
     path.join(DIST, 'llms.txt'),
-    `# RecallHound
+    `# RecallBeagle
 
 > Free lookup of U.S. government recalls for cars, car seats, food, medicine, medical devices, pet food and consumer products. Every recall page restates one agency record (CPSC, FDA or NHTSA) and links to it. Rebuilt daily; data as of ${TODAY}.
 
-RecallHound reports what the agency published and adds no ratings or verdicts. A missing match does not mean a product is safe. The official agency record is the final word.
+RecallBeagle reports what the agency published and adds no ratings or verdicts. A missing match does not mean a product is safe. The official agency record is the final word.
 
 ## Browse by category
 ${Object.values(CATS).map((c) => `- [${c.label}](${cfg.origin}${c.path})`).join('\n')}
 
 ## About the data
-- [About RecallHound and its sources](${cfg.origin}/about/)
+- [About RecallBeagle and its sources](${cfg.origin}/about/)
 - [Sitemap of every recall page](${cfg.origin}/sitemap.xml)
 
 ## Sources

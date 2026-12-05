@@ -116,7 +116,7 @@ def submit(origin, key, urls):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("site_dir")
-    ap.add_argument("--origin", required=True, help="e.g. https://recallhound.com")
+    ap.add_argument("--origin", required=True, help="e.g. https://recallbeagle.com")
     ap.add_argument("--key", required=True)
     ap.add_argument("--state", required=True, help="where fingerprints are kept between runs (.json.gz)")
     ap.add_argument("--dry-run", action="store_true", help="show what would be sent; send and save nothing")

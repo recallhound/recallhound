@@ -16,7 +16,7 @@ export async function fetchWithRetry(url, { tries = 4, asJson = true, timeoutMs 
     try {
       const ctl = new AbortController();
       const t = setTimeout(() => ctl.abort(), timeoutMs);
-      const res = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'RecallHound-data-refresh/1.0' } });
+      const res = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'RecallBeagle-data-refresh/1.0' } });
       clearTimeout(t);
       if (!okStatuses.includes(res.status)) {
         const body = await res.text().catch(() => '');

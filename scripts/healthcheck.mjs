@@ -11,7 +11,7 @@ async function get(path, { json = false } = {}) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 30000);
   try {
-    const res = await fetch(ORIGIN + path, { signal: ctl.signal, headers: { 'User-Agent': 'RecallHound-healthcheck/1.0', 'Cache-Control': 'no-cache' } });
+    const res = await fetch(ORIGIN + path, { signal: ctl.signal, headers: { 'User-Agent': 'RecallBeagle-healthcheck/1.0', 'Cache-Control': 'no-cache' } });
     const body = json ? await res.json().catch(() => null) : await res.text();
     return { status: res.status, body };
   } catch (e) {
@@ -25,7 +25,7 @@ const ageDays = (iso) => (Date.now() - new Date(iso).getTime()) / 864e5;
 
 // 1. Home page
 const home = await get('/');
-if (home.status !== 200 || !String(home.body).includes('Let the hound sniff')) problems.push(`Home page is down (${home.status || home.error}).`);
+if (home.status !== 200 || !String(home.body).includes('Let the beagle sniff')) problems.push(`Home page is down (${home.status || home.error}).`);
 
 // 2. Status + data freshness
 const st = await get('/status.json', { json: true });

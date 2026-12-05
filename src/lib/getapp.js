@@ -1,5 +1,5 @@
 // The /app page ("Get the app"): shows only the steps this visitor's device needs to add
-// RecallHound to a home screen or Dock. Without JavaScript the page shows both the Android
+// RecallBeagle to a home screen or Dock. Without JavaScript the page shows both the Android
 // and the iPhone steps. detectInstall() is pure so it can be tested against user-agent strings.
 
 // In-app browsers that cannot add home-screen icons (checked first).
@@ -77,7 +77,7 @@ export function initGetApp() {
         show(info);
       }, () => show(info));
     } else if (b.id === 'gaShare') {
-      navigator.share({ title: 'RecallHound', text: 'Scan a barcode or VIN to see if it has been recalled.', url }).catch(() => {});
+      navigator.share({ title: 'RecallBeagle', text: 'Scan a barcode or VIN to see if it has been recalled.', url }).catch(() => {});
     } else if (b.id === 'gaCopy') {
       const done = () => { b.textContent = 'Link copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 2500); };
       const fallback = () => {
