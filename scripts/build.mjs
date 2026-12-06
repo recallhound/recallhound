@@ -753,6 +753,14 @@ ${Object.values(CATS).map((c) => `- [${c.label}](${cfg.origin}${c.path})`).join(
     const asOf = (lastData || TODAY).slice(0, 10);
     const WINDOW = 30;
     const from = new Date(Date.parse(asOf + 'T00:00:00Z') - (WINDOW - 1) * 86400000).toISOString().slice(0, 10);
+    // CPSC records with no product name fall back to the headline ("Firm Recalls Product Due to Hazard").
+    // The feed shows only the product part so no hazard wording appears in it.
+    const feedTitle = (t) => {
+      let s = t.trim().replace(/\s*\(Recall Alert\)\s*$/i, '');
+      const m = s.match(/^.+?\s+Recalls\s+(.+?)(?:\s+Due to\b.*)?$/i);
+      if (m) s = m[1];
+      return s.replace(/\s+Due to\b.*$/i, '').trim() || t.trim();
+    };
     const inWindow = all.filter((r) => r.date && r.date >= from && r.date <= asOf && r.title); // `all` is newest first
     const feed = {
       version: 1,
@@ -764,7 +772,7 @@ ${Object.values(CATS).map((c) => `- [${c.label}](${cfg.origin}${c.path})`).join(
       count: inWindow.length,
       count_label: `new recalls posted in the past ${WINDOW} days`,
       items: inWindow.slice(0, 5).map((r) => ({
-        title: clipText(r.title.trim(), 90),
+        title: clipText(feedTitle(r.title), 90),
         ...(CATS[primaryCat(r.cats)] ? { detail: CATS[primaryCat(r.cats)].label } : {}),
         source: r.source,
         date: r.date,
