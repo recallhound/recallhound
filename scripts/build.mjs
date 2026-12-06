@@ -358,12 +358,10 @@ ${footer()}
       dateModified: TODAY,
       isBasedOn: r.sourceUrl,
       sourceOrganization: { '@type': 'GovernmentOrganization', name: ag.long, url: ag.home },
-      about: {
-        '@type': 'Product',
-        name: r.title,
-        ...(r.firm ? { manufacturer: { '@type': 'Organization', name: r.firm } } : {}),
-        ...(/^\d{8,14}$/.test(r.upcs?.[0] || '') ? { gtin: r.upcs[0] } : {}),
-      },
+      // 'Thing', not 'Product': Google treats Product as a shopping listing and flags it
+      // unless it has offers, reviews or ratings, which a recall page must never carry.
+      about: { '@type': 'Thing', name: r.title },
+      ...(r.firm ? { mentions: { '@type': 'Organization', name: r.firm } } : {}),
       publisher: { '@type': 'Organization', name: 'RecallBeagle', url: cfg.origin + '/' },
     },
     {
