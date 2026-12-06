@@ -746,6 +746,36 @@ ${Object.values(CATS).map((c) => `- [${c.label}](${cfg.origin}${c.path})`).join(
     JSON.stringify({ builtAt: BUILD_DATE.toISOString(), records: all.length, pages: pageCount, newestRecord: newest, sources: status.sources, samplePath: sample.path, sampleQuery: 'honda' }, null, 2),
   );
 
+  // this-month.json: small cross-site feed read by protectmyinterests.org/this-month/.
+  // Window is the 30 days ending on the "Updated" date shown on the home page. Every record has a detail page.
+  {
+    const lastData = Object.values(status.sources).map((s) => s.lastSuccess).filter(Boolean).sort().pop();
+    const asOf = (lastData || TODAY).slice(0, 10);
+    const WINDOW = 30;
+    const from = new Date(Date.parse(asOf + 'T00:00:00Z') - (WINDOW - 1) * 86400000).toISOString().slice(0, 10);
+    const inWindow = all.filter((r) => r.date && r.date >= from && r.date <= asOf && r.title); // `all` is newest first
+    const feed = {
+      version: 1,
+      site: 'RecallBeagle',
+      site_url: cfg.origin + '/',
+      generated_at: BUILD_DATE.toISOString().replace(/\.\d+Z$/, 'Z'),
+      data_as_of: asOf,
+      window_days: WINDOW,
+      count: inWindow.length,
+      count_label: `new recalls posted in the past ${WINDOW} days`,
+      items: inWindow.slice(0, 5).map((r) => ({
+        title: clipText(r.title.trim(), 90),
+        ...(CATS[primaryCat(r.cats)] ? { detail: CATS[primaryCat(r.cats)].label } : {}),
+        source: r.source,
+        date: r.date,
+        date_label: 'Posted',
+        url: cfg.origin + r.path,
+      })),
+      all_url: cfg.origin + '/',
+    };
+    fs.writeFileSync(path.join(DIST, 'this-month.json'), JSON.stringify(feed, null, 2) + '\n');
+  }
+
   const version = crypto.createHash('sha1').update(JSON.stringify(A) + BUILD_DATE.toISOString()).digest('hex').slice(0, 10);
   const precache = ['/', '/scan/', '/offline/', '/my-stuff/', '/search/', A.css, A.app, A.scan, '/manifest.webmanifest', '/icons/icon-192.png', '/favicon.svg'];
   const sw = fs.readFileSync(path.join(ROOT, 'src/sw.js'), 'utf8').replace('__VERSION__', version).replace('__PRECACHE__', JSON.stringify(precache));
