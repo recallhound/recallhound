@@ -204,7 +204,11 @@ function bottomNav(active) {
 
 function footer() {
   return `<footer class="foot"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cars/">Cars</a><a href="/baby-gear/">Baby gear</a><a href="/food/">Food</a><a href="/medicine/">Medicine</a><a href="/pet-food/">Pet food</a><a href="/medical-devices/">Medical devices</a><a href="/products/">Products</a><a href="/app/">Get the app</a>
-<p>RecallBeagle republishes public recall information from the CPSC, FDA and NHTSA. It is not affiliated with any government agency. Always check the official notice.</p></footer>`;
+<p>RecallBeagle republishes public recall information from the CPSC, FDA and NHTSA. It is not affiliated with any government agency. Always check the official notice.</p>
+<a class="pmi-badge" href="https://protectmyinterests.org/" title="Protect My Interests: a network of public-records sites">
+  <span class="pmi-badge__stamp" aria-hidden="true">P</span>
+  <span class="pmi-badge__text">Part of the <b>PROTECT MY INTERESTS</b> network</span>
+</a></footer>`;
 }
 
 const shell = (inner, active = '') => `<div class="wrap wide">${topBar(active)}<main id="main">${inner}${footer()}</main></div>`;

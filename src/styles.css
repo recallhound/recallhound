@@ -140,6 +140,13 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .foot{margin-top:28px;font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 16px}
 .foot a{color:var(--ink2)}
 .foot p{flex-basis:100%;margin:0;font-size:12px;color:var(--ink3)}
+/* Protect My Interests network badge (style A, shared across Wes's sites: keep as-is) */
+.pmi-badge{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:7px 14px 7px 8px;box-sizing:border-box;background:#0E0E0C;color:#F2EFE6;border:1px solid #3A3A35;text-decoration:none;font-size:13px;line-height:1.2;font-weight:400}
+.pmi-badge:hover{border-color:#F2E14C;color:#F2EFE6}
+.pmi-badge:focus-visible{outline:3px solid #F2E14C;outline-offset:3px}
+.pmi-badge__stamp{flex:0 0 auto;width:26px;height:26px;border:2px solid #F2E14C;color:#F2E14C;display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);box-sizing:border-box;font-family:Anton,Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;font-size:15px;line-height:1}
+.pmi-badge__text b{font-family:Anton,Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;font-weight:400;letter-spacing:.5px;font-size:14px}
+.foot a.pmi-badge,.foot a.pmi-badge:hover{color:#F2EFE6;text-decoration:none}
 
 /* install prompt */
 .install{position:fixed;left:12px;right:12px;bottom:calc(var(--nav-h) + 10px + env(safe-area-inset-bottom));background:var(--navy);color:#fff;border-radius:16px;padding:14px 14px 14px 16px;display:flex;gap:12px;align-items:center;z-index:30;max-width:560px;margin:0 auto;box-shadow:0 10px 30px rgba(15,36,54,.35)}
