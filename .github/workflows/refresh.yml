@@ -91,6 +91,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # GitHub Pages can take over 10 minutes (the default) to sync ~64,000 files;
+          # the 2026-12-11 run timed out mid-sync. Allow 30 minutes.
+          timeout: 1800000
 
   # Tell Bing (IndexNow) which recall pages are new or changed, now that they are live.
   # Fingerprints from the last run are kept in the Actions cache. Never fails the run.
