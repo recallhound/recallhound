@@ -272,7 +272,7 @@ function detailPage(r) {
     if (r.consequence) why.push(`<span class="muted"><b>Consequence:</b> ${esc(r.consequence)}</span>`);
   } else {
     why.push(`<span class="big">${esc(r.reasonShort || 'Hazard')}</span>`);
-    if (r.reason) why.push(`<p>${esc(r.reason)}</p>`);
+    if (r.reason && r.reason.trim() !== (r.reasonShort || '').trim()) why.push(`<p>${esc(r.reason)}</p>`);
     if (r.injuries) why.push(`<span class="muted"><b>Incidents/injuries:</b> ${esc(r.injuries)}</span>`);
   }
 
@@ -280,7 +280,7 @@ function detailPage(r) {
   if (r.whatToDo) {
     todo = `<p>${esc(r.whatToDo)}</p>${r.contact ? `<span class="muted" style="color:#C9D5DD"><b>Contact:</b> ${esc(r.contact)}</span>` : ''}`;
   } else {
-    todo = `<p>The FDA's report does not include instructions for consumers. Check the recall notice from ${esc(r.firm || 'the recalling firm')}, or contact the firm or the store where you bought it.</p>`;
+    todo = `<p>The ${ag.short} record does not include instructions for consumers. Check the recall notice from ${esc(r.firm || 'the recalling firm')}, or contact the firm or the store where you bought it.</p>`;
   }
 
   const facts = [
