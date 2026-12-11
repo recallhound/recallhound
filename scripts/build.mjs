@@ -203,7 +203,7 @@ function bottomNav(active) {
 }
 
 function footer() {
-  return `<footer class="foot"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cars/">Cars</a><a href="/baby-gear/">Baby gear</a><a href="/food/">Food</a><a href="/medicine/">Medicine</a><a href="/pet-food/">Pet food</a><a href="/medical-devices/">Medical devices</a><a href="/products/">Products</a><a href="/app/">Get the app</a>
+  return `<footer class="foot"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/help/">Help</a><a href="/recalls/">Recalls by month</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cars/">Cars</a><a href="/baby-gear/">Baby gear</a><a href="/food/">Food</a><a href="/medicine/">Medicine</a><a href="/pet-food/">Pet food</a><a href="/medical-devices/">Medical devices</a><a href="/products/">Products</a><a href="/app/">Get the app</a>
 <p>RecallBeagle republishes public recall information from the CPSC, FDA and NHTSA. It is not affiliated with any government agency. Always check the official notice.</p>
 <a class="pmi-badge" href="https://protectmyinterests.org/" title="Protect My Interests: a network of public-records sites">
   <span class="pmi-badge__stamp" aria-hidden="true">P</span>
@@ -334,7 +334,7 @@ function detailPage(r) {
 <div class="cards">
 ${r.flags?.length ? `<div class="flag" role="note">${esc(r.flags.join(' '))}</div>` : ''}
 <section class="card" aria-labelledby="why"><h2 class="lbl" id="why">Why it was pulled</h2>${why.join('')}</section>
-<section class="card card-dark" aria-labelledby="todo"><h2 class="lbl" id="todo">What to do</h2>${todo}</section>
+<section class="card card-dark" aria-labelledby="todo"><h2 class="lbl" id="todo">What to do</h2>${todo}<a href="${r.source === 'NHTSA' ? '/help/check-car-recalls/' : '/help/recalled-product/'}" style="font-size:13px">${r.source === 'NHTSA' ? 'How to check your car and get free repairs' : 'More on what to do with a recalled product'}</a></section>
 ${adSlot(cfg.adSlotDetail)}
 ${factRows(facts)}
 ${productsCard}
@@ -642,6 +642,124 @@ staticPage('/contact/', 'Contact', 'How to reach RecallBeagle.', `
 <p>RecallBeagle shows what the agencies published. To correct the underlying recall record, contact the agency that issued it: <a href="https://www.cpsc.gov/About-CPSC/Contact-Information">CPSC</a>, <a href="https://www.fda.gov/about-fda/contact-fda">FDA</a> or <a href="https://www.nhtsa.gov/report-a-safety-problem">NHTSA</a>.</p>
 <p>To report an unsafe product: <a href="https://www.saferproducts.gov/">SaferProducts.gov</a> (consumer products), <a href="https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program">FDA MedWatch</a> (drugs and devices), <a href="https://www.safetyreporting.hhs.gov/">Safety Reporting Portal</a> (food) or <a href="https://www.nhtsa.gov/report-a-safety-problem">NHTSA</a> (vehicles).</p>`);
 
+// ---------------------------------------------------------------- help guides and monthly roundups
+// Facts in these guides come from the agency pages linked at the bottom of each one
+// (read 2026-12-11). Numbers come from the recall data in this build.
+{
+  const SRC = {
+    fdaDefs: 'https://www.fda.gov/safety/industry-guidance-recalls/recalls-background-and-definitions',
+    fdaDrug: 'https://www.fda.gov/drugs/drug-recalls/understanding-drug-recalls-what-know-and-what-do',
+    fdaEnf: 'https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/enforcement-reports',
+    cpsc: 'https://www.cpsc.gov/Recalls',
+    cpscReport: 'https://www.saferproducts.gov/IncidentReporting',
+    nhtsa: 'https://www.nhtsa.gov/recalls',
+  };
+  const n = (x) => x.toLocaleString('en-US');
+  const sources = (links) => `<h2>Sources</h2><p>${links.map(([t, u]) => `<a href="${u}" rel="noopener">${esc(t)}</a>`).join('<br>')}</p><p class="muted">RecallBeagle is not affiliated with these agencies. Their pages are the final word.</p>`;
+  const helpPage = (url, title, desc, html) =>
+    write(url, page({ title, desc, canonical: url, body: shell(`<p class="crumbs"><a href="/help/">Help</a></p><div class="ph"><h1>${esc(title)}</h1></div><div class="prose">${html}</div>`) }), { sitemap: true, lastmod: TODAY });
+
+  const fda = all.filter((r) => r.source === 'FDA');
+  const byCls = (c) => fda.filter((r) => r.cls === c).length;
+  const nh = all.filter((r) => r.source === 'NHTSA');
+  const dnd = nh.filter((r) => r.level === 'DO NOT DRIVE').length;
+  const park = nh.filter((r) => r.level === 'PARK OUTSIDE').length;
+
+  helpPage('/help/recall-classes/', 'What recall classes mean', 'What FDA Class I, II and III recalls mean, and how CPSC and NHTSA recalls are labeled instead.', `
+<p>The FDA sorts food, drug and medical device recalls into three classes by how serious the health risk is. CPSC and NHTSA recalls do not use classes. Here is what each label on RecallBeagle means.</p>
+<h2>FDA recall classes</h2>
+<p><b>Class I.</b> There is a reasonable probability that using or being exposed to the product will cause serious health problems or death. The FDA calls this its most serious recall type.</p>
+<p><b>Class II.</b> Using or being exposed to the product may cause temporary or medically reversible health problems, or the chance of serious health problems is remote.</p>
+<p><b>Class III.</b> Using or being exposed to the product is not likely to cause health problems. The FDA's drug recall guide gives examples such as minor labeling errors, packaging problems or an incorrect expiration date.</p>
+<p>The FDA lists recalls in its weekly Enforcement Report once they are classified. A recall can appear earlier as "not yet classified".</p>
+<h2>Who starts a recall</h2>
+<p>According to the FDA, a recall can happen on the company's own initiative, at the FDA's request, or by FDA order. NHTSA says most vehicle recalls are started voluntarily by the manufacturer before NHTSA is involved.</p>
+<h2>Related FDA terms</h2>
+<p><b>Market withdrawal:</b> the product has a minor problem that would not lead to FDA legal action, and the company removes it or corrects it.<br>
+<b>Medical device safety alert:</b> issued when a device may present an unreasonable risk of substantial harm. The FDA says some of these are also treated as recalls.</p>
+<h2>Consumer products (CPSC)</h2>
+<p>CPSC recalls are not classed. Each one names a remedy instead:</p>
+<p><b>Refund:</b> a full or partial refund, or a gift card.<br><b>Repair:</b> the company repairs the product.<br><b>Replace:</b> a new product, or another of similar value.<br><b>Dispose:</b> throw the product out or recycle it.<br><b>New instructions:</b> the company explains how to make the product safe.</p>
+<h2>Cars, car seats and tires (NHTSA)</h2>
+<p>NHTSA recalls are not classed either. NHTSA's data flags recalls where the manufacturer tells owners not to drive the vehicle, or to park it outside, until it is repaired. RecallBeagle shows these as <b>DO NOT DRIVE</b> and <b>PARK OUTSIDE</b>.</p>
+<h2>By the numbers on RecallBeagle</h2>
+<p>As of ${fmtDate(TODAY)}, RecallBeagle lists ${n(fda.length)} FDA recalls: ${n(byCls('Class I'))} Class I, ${n(byCls('Class II'))} Class II and ${n(byCls('Class III'))} Class III. Of ${n(nh.length)} NHTSA recalls, ${n(dnd)} carry a do-not-drive warning and ${n(park)} a park-outside warning.</p>
+${sources([['FDA: Recalls background and definitions', SRC.fdaDefs], ['FDA: Understanding drug recalls', SRC.fdaDrug], ['FDA: Enforcement reports', SRC.fdaEnf], ['CPSC: Recalls', SRC.cpsc], ['NHTSA: Check for recalls', SRC.nhtsa]])}`);
+
+  helpPage('/help/recalled-product/', 'What to do if you own a recalled product', 'Steps for recalled consumer products, medicine, food and vehicles, from the agencies that issue the recalls.', `
+<p>Start with the recall notice. Every recall page on RecallBeagle has a <b>What to do</b> section and a link to the official record. Check that the model, lot number, barcode or dates match what you have, because a recall often covers only some units.</p>
+<h2>Consumer products</h2>
+<p>CPSC recalls name a remedy: a refund, a repair, a replacement, disposal, or new instructions. The recall notice tells you how to contact the company to get it. For questions, CPSC's hotline is <a href="tel:18006382772">800-638-2772</a> (TTY 800-638-8270), weekdays 8 a.m. to 5:30 p.m. Eastern.</p>
+<h2>Medicine</h2>
+<p>Compare the lot number on your medicine's label with the lot number in the recall notice. The FDA's guidance:</p>
+<p>For a <b>Class I</b> recall, follow the instructions from the recalling company.<br>
+For <b>Class II and III</b> recalls, you can generally keep taking the medicine unless the company or the FDA says otherwise. The FDA warns that stopping a medicine can sometimes be more harmful, so talk to your doctor or pharmacist first.</p>
+<p>Companies may ask you to return a recalled medicine to where you bought it, and the FDA notes that most retailers have return and refund policies for recalled products.</p>
+<h2>Food and pet food</h2>
+<p>Follow the instructions in the recall notice. When an FDA record does not include consumer instructions, RecallBeagle says so. Check the company's own recall notice, or contact the company or the store where you bought it.</p>
+<h2>Cars, car seats and tires</h2>
+<p>NHTSA says manufacturers must notify registered owners by first-class mail within 60 days of telling NHTSA about a recall. When you get a notice, follow any interim safety instructions from the manufacturer and contact a dealer to fix the recalled part for free. Manufacturers must remedy the problem by repairing it, replacing it, offering a refund or, in rare cases, buying the vehicle back. See <a href="/help/check-car-recalls/">how to check your car for recalls</a>.</p>
+<h2>Report a problem</h2>
+<p><a href="${SRC.cpscReport}" rel="noopener">SaferProducts.gov</a> (consumer products), <a href="https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program" rel="noopener">FDA MedWatch</a> (drugs and devices), <a href="https://www.safetyreporting.hhs.gov/" rel="noopener">Safety Reporting Portal</a> (food) or <a href="https://www.nhtsa.gov/report-a-safety-problem" rel="noopener">NHTSA</a> (vehicles, car seats and tires).</p>
+<p>If RecallBeagle finds no recall for something you own, that only means no recall list matched. It does not mean the product is safe.</p>
+${sources([['CPSC: Recalls', SRC.cpsc], ['SaferProducts.gov: Report an unsafe product', SRC.cpscReport], ['FDA: Understanding drug recalls', SRC.fdaDrug], ['NHTSA: Check for recalls', SRC.nhtsa]])}`);
+
+  helpPage('/help/check-car-recalls/', 'How to check your car for recalls', 'Find your VIN, check it for open recalls, and get recall repairs done for free.', `
+<h2>1. Find your VIN</h2>
+<p>Your VIN (vehicle identification number) is 17 characters long. NHTSA says to look on the lower left of the windshield. It is also on your registration card, and may be on your insurance card.</p>
+<h2>2. Check it</h2>
+<p><b>On RecallBeagle:</b> <a href="/scan/?mode=vin">scan or type your VIN</a>. RecallBeagle sends it to NHTSA to find the make, model and year, then lists NHTSA recalls for that model and year. You can also <a href="/cars/">browse by make and model</a>.</p>
+<p><b>On NHTSA's site:</b> the <a href="${SRC.nhtsa}" rel="noopener">NHTSA VIN lookup</a> shows whether your specific car still has an unrepaired recall. NHTSA says that lookup does not show:</p>
+<p>· recalls that were already repaired<br>· some very new recalls, while VINs are still being added<br>· recalls more than 15 years old, unless the manufacturer covers more<br>· recalls by some small manufacturers<br>· non-safety service campaigns, and vehicles sold outside the U.S.</p>
+<h2>3. Get it fixed</h2>
+<p>NHTSA says owners are notified by mail and should contact a dealer to fix the recalled part for free. Follow any safety instructions in the notice until then. On RecallBeagle, <b>DO NOT DRIVE</b> or <b>PARK OUTSIDE</b> means the manufacturer has asked owners to do that until the repair is done.</p>
+<h2>4. Keep checking</h2>
+<p>NHTSA suggests registering your vehicle, tires, car seats and equipment, and checking for recalls twice a year. Its free SaferCar app and email alerts can notify you about new recalls. Car seats, tires and other equipment can be searched on <a href="${SRC.nhtsa}" rel="noopener">NHTSA's recall page</a>.</p>
+${sources([['NHTSA: Check for recalls', SRC.nhtsa]])}`);
+
+  // Monthly roundups: one page per calendar month that has recalls, last 12 months.
+  const [ty, tm] = TODAY.split('-').map(Number);
+  const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const months = [];
+  for (let i = 0; i < 12; i++) {
+    const d = new Date(Date.UTC(ty, tm - 1 - i, 1));
+    const key = d.toISOString().slice(0, 7);
+    const recs = all.filter((r) => r.date && r.date.startsWith(key) && r.date <= TODAY);
+    if (recs.length) months.push({ key, label: `${MONTH_NAMES[d.getUTCMonth()]} ${d.getUTCFullYear()}`, recs, current: i === 0 });
+  }
+  for (const [i, m] of months.entries()) {
+    const url = `/recalls/${m.key}/`;
+    const bySrc = (s) => m.recs.filter((r) => r.source === s).length;
+    const cls1 = m.recs.filter((r) => r.cls === 'Class I').length;
+    const parts = [['CPSC', bySrc('CPSC')], ['FDA', bySrc('FDA')], ['NHTSA', bySrc('NHTSA')]].filter(([, c]) => c).map(([s, c]) => `${n(c)} from ${s}`);
+    const summary = `${n(m.recs.length)} recall${m.recs.length === 1 ? '' : 's'} started in ${m.label}${m.current ? ' so far' : ''}: ${parts.join(', ')}.${cls1 ? ` ${n(cls1)} of the FDA recalls are Class I, the FDA's most serious level.` : ''}`;
+    const sections = Object.entries(CATS)
+      .map(([k, c]) => {
+        const rs = m.recs.filter((r) => primaryCat(r.cats) === k);
+        if (!rs.length) return '';
+        const shown = rs.slice(0, 100);
+        return `<section class="sec"><div class="sec-h"><h2>${esc(c.label)} <small>${n(rs.length)}</small></h2><a href="${c.path}">All ${esc(c.label.toLowerCase())}</a></div><ul class="list">${shown.map(rowHtml).join('')}</ul>${rs.length > shown.length ? `<p class="muted">And ${n(rs.length - shown.length)} more in <a href="${c.path}">${esc(c.label)}</a>.</p>` : ''}</section>`;
+      })
+      .join('');
+    const newer = months[i - 1];
+    const older = months[i + 1];
+    const inner = `<p class="crumbs"><a href="/recalls/">Recalls by month</a></p><div class="ph"><h1>${esc(m.label)} recalls</h1><p>${esc(summary)}</p></div>
+<p class="muted">Recalls are grouped by the date the recall started. FDA recalls are often added to its weekly Enforcement Report weeks after they start, so earlier months can still grow.</p>
+${sections}
+<nav class="pager" aria-label="Months">${newer ? `<a class="btn btn-ghost" href="/recalls/${newer.key}/" rel="prev">${esc(newer.label)}</a>` : '<span></span>'}${older ? `<a class="btn btn-ghost" href="/recalls/${older.key}/" rel="next">${esc(older.label)}</a>` : ''}</nav>`;
+    write(url, page({ title: `${m.label} recalls`, desc: summary, canonical: url, body: shell(inner) }), { sitemap: true, lastmod: TODAY });
+  }
+  write('/recalls/', page({ title: 'Recalls by month', desc: 'U.S. recalls from CPSC, FDA and NHTSA grouped by the month they started.', canonical: '/recalls/', body: shell(`<p class="crumbs"><a href="/help/">Help</a></p><div class="ph"><h1>Recalls by month</h1><p>Every recall on RecallBeagle that started in the past 12 months, grouped by month.</p></div><ul class="grid-links">${months.map((m) => `<li><a href="/recalls/${m.key}/">${esc(m.label)}<small>${n(m.recs.length)}</small></a></li>`).join('')}</ul>`) }), { sitemap: true, lastmod: TODAY });
+
+  write('/help/', page({ title: 'Recall help', desc: 'Guides to recall classes, what to do with a recalled product, and checking your car for recalls.', canonical: '/help/', body: shell(`<div class="ph"><h1>Recall help</h1><p>Short guides built from what CPSC, FDA and NHTSA publish.</p></div>
+<ul class="list">
+<li><a class="row" href="/help/recalled-product/"><span class="row-t"><b>What to do if you own a recalled product</b><span>Products, medicine, food and cars</span></span></a></li>
+<li><a class="row" href="/help/check-car-recalls/"><span class="row-t"><b>How to check your car for recalls</b><span>Find your VIN and get free repairs</span></span></a></li>
+<li><a class="row" href="/help/recall-classes/"><span class="row-t"><b>What recall classes mean</b><span>FDA Class I, II and III, and CPSC and NHTSA labels</span></span></a></li>
+<li><a class="row" href="/recalls/"><span class="row-t"><b>Recalls by month</b><span>${months[0] ? `${esc(months[0].label)}: ${n(months[0].recs.length)} recalls${months[0].current ? ' so far' : ''}` : 'Monthly roundups'}</span></span></a></li>
+</ul>`) }), { sitemap: true, lastmod: TODAY });
+}
+
 write('/404.html', page({ title: 'Page not found', desc: 'Page not found.', noindex: true, body: shell(`<div class="ph"><h1>The beagle lost the trail</h1><p>That page doesn't exist. Try a search.</p></div>${searchForm()}`) }));
 write('/offline/', page({ title: 'Offline', desc: 'You are offline.', noindex: true, body: shell(`<div class="ph"><h1>No connection</h1><p>The beagle needs the internet to check recalls. Reconnect and try again.</p></div>`) }));
 
@@ -721,6 +839,12 @@ RecallBeagle reports what the agency published and adds no ratings or verdicts. 
 
 ## Browse by category
 ${Object.values(CATS).map((c) => `- [${c.label}](${cfg.origin}${c.path})`).join('\n')}
+
+## Guides
+- [What to do if you own a recalled product](${cfg.origin}/help/recalled-product/)
+- [How to check your car for recalls](${cfg.origin}/help/check-car-recalls/)
+- [What recall classes mean](${cfg.origin}/help/recall-classes/)
+- [Recalls by month](${cfg.origin}/recalls/)
 
 ## About the data
 - [About RecallBeagle and its sources](${cfg.origin}/about/)
