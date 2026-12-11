@@ -87,14 +87,21 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry.outputs.page_url || steps.retry1.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
+      # GitHub Pages sometimes takes longer than its 10-minute maximum to sync
+      # ~64,000 files (two runs timed out on 2026-12-11; a longer timeout is
+      # capped at 10 minutes). Try again with the same build, up to twice more.
       - id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          # GitHub Pages can take over 10 minutes (the default) to sync ~64,000 files;
-          # the 2026-12-11 run timed out mid-sync. Allow 30 minutes.
-          timeout: 1800000
+        continue-on-error: true
+      - id: retry1
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - id: retry
+        if: steps.deployment.outcome == 'failure' && steps.retry1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
 
   # Tell Bing (IndexNow) which recall pages are new or changed, now that they are live.
   # Fingerprints from the last run are kept in the Actions cache. Never fails the run.
